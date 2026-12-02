@@ -14,6 +14,7 @@ security checklists, AI guidance and the Engineering Academy. Almost every chang
 coe/
 |-- standards/            general/  git/  php/  nodejs/  coldfusion/
 |-- security/             audit/  ai-security/
+|-- governance/           application review mandate, checklist, templates, audit framework
 |-- ai/                   guides/  prompts/  skills-library/  presentations/
 `-- engineering-academy/  00-08 disciplines, learning-levels/, career-progression/
 ```
@@ -81,5 +82,6 @@ npx cspell@10.4.0 --no-progress "**/*.md"
 | [standards/general/ai-era-coding-guidelines.md](./standards/general/ai-era-coding-guidelines.md) | AI review rules, delegation levels, Red Zone |
 | [standards/general/rest-api-best-practices.md](./standards/general/rest-api-best-practices.md) | API naming, responses, errors, filtering |
 | [security/audit/security-audit-checklist.md](./security/audit/security-audit-checklist.md) | Security checklist for every pull request |
+| [governance/application-review-mandate.md](./governance/application-review-mandate.md) | When project reviews happen, who owns them, follow-up |
 | [ai/prompts/developer-handbook-full.md](./ai/prompts/developer-handbook-full.md) | Prompt templates for the development lifecycle |
 | [engineering-academy/README.md](./engineering-academy/README.md) | Academy disciplines and starting points |

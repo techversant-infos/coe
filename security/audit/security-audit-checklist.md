@@ -28,7 +28,7 @@
 - **Every feature** — run the [OWASP blocks](#a012025--broken-access-control) relevant to what you changed.
 - **Release and audit** — use the [full reference](./security-audit-reference.md) instead.
 - Items marked **(B)** are **release-blocking**. Shipping with one open needs a written exception
-  approved by the Security Lead ([Audit Framework §8](./coe-audit-framework.md)).
+  approved by the Security Lead ([Audit Framework §8](../../governance/coe-audit-framework.md#8-exception-process)).
 - If something genuinely does not apply, mark it `N/A` **and write why**. An unexplained `N/A` is a finding.
 
 ---
@@ -243,7 +243,7 @@ privately costs a message; under-reporting publicly cannot be undone.
 | Resource | Use |
 |---|---|
 | [CoE Security Audit Reference](./security-audit-reference.md) | The full 358-control version, with evidence and compliance mapping |
-| [CoE Audit Framework](./coe-audit-framework.md) | Audit scope, severity, SLAs, exception process |
+| [CoE Audit Framework](../../governance/coe-audit-framework.md) | Audit scope, severity, SLAs, exception process |
 | [OWASP Top 10:2025](https://owasp.org/Top10/2025/) | The source taxonomy |
 | [OWASP Cheat Sheet Series](https://cheatsheetseries.owasp.org/) | Implementation guidance per control |
 | [Secure Engineering](../../engineering-academy/00-engineering-foundations/08-secure-engineering.md) | Foundation-level training |

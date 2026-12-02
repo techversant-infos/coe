@@ -34,5 +34,6 @@ ColdFusion client work (assessments, migrations, security reviews) has its own p
 
 ## Related
 
-- [Security checklists and audit framework](../security/)
+- [Security checklists](../security/)
+- [Governance: application reviews and the audit framework](../governance/README.md)
 - [AI guides and prompts](../ai/)

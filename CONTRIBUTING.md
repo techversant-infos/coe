@@ -77,7 +77,7 @@ Put this line directly under the document title:
 | Status | `Draft`, `Active`, `Planned`, or `Needs review` once the next review date is reached |
 | Owner | The person or team who answers questions and approves changes |
 | Last updated | The date of the last content change, as `YYYY-MM-DD` |
-| Next review | 6 months after the last review for standards, security and academy content; 3 months for `ai/` |
+| Next review | 6 months after the last review for standards, security, governance and academy content; 3 months for `ai/` |
 
 Update `Last updated` whenever you change content. When you review a document and it is still correct, set
 `Next review` and change `Needs review` back to `Active`.
