@@ -1,13 +1,14 @@
 # CoE Compliance Audit Framework
 
-**Status:** Active · **Owner:** TBD · **Last updated:** 2026-09-08 · **Next review:** 2027-03-08
+**Status:** Active · **Owner:** CoE Lead (proposed) · **Last updated:** 2026-12-02 · **Next review:** 2027-06-02
 
-**Version:** 1.0
+**Version:** 1.1 (December 2026: moved to `governance/`, added §9, fixed links)
 **Issued by:** Techversant Center of Excellence (CoE)
 **Effective Date:** May 2026
 **Audience:** CoE Audit Team, Engineering Leads, Project Managers
 
-> This document defines the audit scope, schedule, and procedures for verifying that engineering teams follow CoE standards for code quality, security, and compliance.
+> This document defines the audit scope, schedule, and procedures for verifying that engineering teams follow CoE
+standards for code quality, security, and compliance.
 
 ---
 
@@ -20,10 +21,11 @@
 | **Code Quality** | Linting passes, code complexity limits, naming conventions | Stack-specific style guides |
 | **Best Practices** | Architecture patterns, error handling, logging | `*-best-practices.md` per stack |
 | **Coding Standards** | Formatting, documentation, naming | `*-style-guide.md` per stack |
-| **PR Process** | Reviews completed, standards acknowledged, no direct-to-main merges | `Techversant_Git_Workflow.md` |
+| **PR Process** | Reviews completed, standards acknowledged, no direct-to-main merges | [Git Workflow](../standards/git/git-workflow.md) |
 | **AI-Assisted Code** | Human review documented, AI commits tagged, Red Zone not bypassed | `ai-era-coding-guidelines.md` |
 | **Security** | No hardcoded secrets, input validation, prepared statements, OWASP compliance | Security checklist per stack |
 | **API Standards** | Response format, error envelope, boolean naming, filtering | `rest-api-best-practices.md` |
+| **Application Reviews** | Release records and quarterly scorecards exist, are current and link real evidence | [Application Review Mandate](./application-review-mandate.md) |
 
 ### 1.2 Who to Audit
 
@@ -44,8 +46,12 @@
 | **Sprint Review** | Every 2 weeks | End of sprint | Team Lead |
 | **Monthly Compliance** | Monthly | Calendar | Audit Team |
 | **Quarterly Deep Audit** | Quarterly | Quarter start | Audit Lead + Security |
-| **Release Gate** | Per release | Pre-deployment | QA + CoE |
+| **Release Gate** | Per release | Pre-deployment | QA + CoE run the checks; the Project Tech Lead records the decision |
 | **Ad-hoc Spot Check** | As needed | Issue flagged | Audit Team |
+
+These map to the [Application Review Mandate](./application-review-mandate.md): the release record is the Release
+Gate, the quarterly health scorecard feeds the Quarterly Deep Audit, and the Sprint Review is the team's existing
+sprint review.
 
 ### 2.2 Audit Triggers
 
@@ -158,9 +164,10 @@ Audits trigger immediately when:
 
 ### 5.1 Severity Levels
 
-> **Scope: audit findings only** — process, quality and compliance deviations found during a CoE audit.
+> **Scope: audit and application review findings** — process, quality and compliance deviations found during a
+> CoE audit or a team's own [application reviews](./application-review-mandate.md).
 > **Security vulnerabilities are not governed by this table.** Those use the CVSS-based deadlines in
-> [Security Audit Reference §18.2](./security-audit-reference.md#182-slas), which are authoritative for
+> [Security Audit Reference §18.2](../security/audit/security-audit-reference.md#182-slas), which are authoritative for
 > vulnerabilities. A finding that is both an audit finding and a vulnerability takes the **stricter** of
 > the two.
 
@@ -256,15 +263,34 @@ For each finding, collect:
 
 When teams cannot comply (technical constraint, timeline pressure):
 
-1. **Request Exception:** Team Lead submits exception request to CoE
+1. **Request Exception:** The Project Tech Lead submits an exception request to the CoE
 2. **Risk Assessment:** CoE evaluates security/compliance impact
-3. **Approval:** CoE Lead or Security Lead approves
+3. **Approval:** The Security Lead approves security exceptions; the CoE Lead approves all others
 4. **Documentation:** Exception logged with:
    - Reason for exception
    - Compensating controls
    - Review date
+   - Expiry date, after which a release under the exception is held
    - Approver signature
 5. **Monitoring:** Exception reviewed at next audit
+
+---
+
+## 9. Application Review Alignment
+
+The [Application Review Mandate](./application-review-mandate.md) sets the reviews every project runs: at project
+start, on every pull request, at every release and each quarter. Audits check that those reviews happen and leave
+evidence; they do not repeat them. This section applies once the mandate is approved, to each project as the
+mandate's rollout phases reach it.
+
+- [ ] Every production release in the period has a release record with a Ship or Hold decision
+- [ ] The quarterly health scorecard is current, and every red or amber area has a ticket with an owner and due date
+- [ ] No release shipped under an expired exception
+- [ ] Findings carry the `coe-finding` label and are closed within the deadlines in §5.1, or in
+  [security audit reference §18.2](../security/audit/security-audit-reference.md#182-slas) for vulnerabilities,
+  whichever is stricter
+
+Findings from this section use the same severity levels and remediation tracker as the rest of the audit.
 
 ---
 
@@ -299,7 +325,7 @@ Open → In Progress → Resolved → (Audit Closed)
 ### 10.3 SLA Tracking
 
 Audit findings only — see the scope note in §5.1. Security vulnerabilities track against
-[Security Audit Reference §18.2](./security-audit-reference.md#182-slas).
+[Security Audit Reference §18.2](../security/audit/security-audit-reference.md#182-slas).
 
 | Severity | Remediation target | Escalation at |
 |----------|--------|----------------|
@@ -354,21 +380,19 @@ Maintain records per engineer:
 | **Compliance Officer** | ISO/GDPR alignment, regulatory updates |
 | **Team Lead** | Provide access, evidence, remediate findings |
 
+In the [Application Review Mandate](./application-review-mandate.md), the Team Lead is the Project Tech Lead and
+the Security Liaison works with the Security Lead.
+
 ---
 
 ## 13. Related Documents
 
 | Document | Purpose |
 |----------|---------|
-| `Techversant_Git_Workflow.md` | Branching, commits, PR process |
+| [Git Workflow](../standards/git/git-workflow.md) | Branching, commits, PR process |
+| [Application Review Mandate](./application-review-mandate.md) | When project reviews happen, roles and follow-up |
 | `standards/general/ai-era-coding-guidelines.md` | AI-assisted development standards |
 | `standards/coldfusion/coldfusion-code-review-checklist.md` | CFML review checklist |
 | `standards/nodejs/nodejs-typescript-code-review-checklist.md` | Node.js review checklist |
 | `standards/general/rest-api-best-practices.md` | API standards |
-| `git/secrets.env` | (Template) Secret management |
-
----
-
-**Document Owner:** CoE Audit Team
-**Review Cycle:** Quarterly
-**Next Review:** August 2026
+| [secrets.env.example](../standards/git/secrets.env.example) | Template for local secrets |

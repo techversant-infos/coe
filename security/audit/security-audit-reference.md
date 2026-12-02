@@ -19,7 +19,7 @@
 Use this document when you are running a **release review, a quarterly deep audit, or an
 incident investigation** — not when reviewing a routine pull request.
 
-It supports the [CoE Audit Framework](./coe-audit-framework.md) and is structured to map one-to-one
+It supports the [CoE Audit Framework](../../governance/coe-audit-framework.md) and is structured to map one-to-one
 against the [OWASP Top 10:2025](https://owasp.org/Top10/2025/), with additional cross-cutting sections
 for API, AI/LLM, mobile, privacy, and operational security.
 
@@ -53,13 +53,13 @@ An unexplained `N/A` is itself a finding. "We don't do that yet" is a `[ ]`, not
 
 Security vulnerabilities are scored with CVSS v4.0 and remediated against the deadlines in
 [§18.2](#182-slas), which are authoritative for vulnerabilities.
-[CoE Audit Framework §5](./coe-audit-framework.md) severity applies to **audit findings** — process,
+[CoE Audit Framework §5](../../governance/coe-audit-framework.md#5-finding-classification) severity applies to **audit findings** — process,
 quality and compliance deviations. A finding that is both takes the stricter deadline.
 
 Items marked **(B)** are **release-blocking**, which is a separate gate from the SLA clock: a release
 cannot ship with an open **(B)** item regardless of remaining SLA time, and an expired SLA requires
 remediation even with no release planned. Either may be waived only by a documented exception approved
-by the Security Lead ([CoE Audit Framework §8](./coe-audit-framework.md)).
+by the Security Lead ([CoE Audit Framework §8](../../governance/coe-audit-framework.md#8-exception-process)).
 
 ### 1.4 The Minimum Bar
 
@@ -91,7 +91,7 @@ Every `[x]` needs evidence that an auditor can re-check independently. Acceptabl
 | Test | Test name + passing CI run |
 
 "I checked it" is not evidence. Record evidence in the finding template in
-[CoE Audit Framework §7.2](./coe-audit-framework.md).
+[CoE Audit Framework §7.2](../../governance/coe-audit-framework.md#72-evidence-template).
 
 ---
 
@@ -957,7 +957,7 @@ Severity uses [CVSS v4.0](https://www.first.org/cvss/v4-0/) as the base score, a
 
 > **This table is the single authoritative deadline for security vulnerabilities.** Where any other
 > CoE document states a different figure for a vulnerability, this one governs.
-> [CoE Audit Framework §5.1 and §10.3](./coe-audit-framework.md) cover **audit findings** — process,
+> [CoE Audit Framework §5.1 and §10.3](../../governance/coe-audit-framework.md#51-severity-levels) cover **audit findings** — process,
 > quality and compliance deviations — which are a different class of finding with different deadlines.
 > A finding that is both takes the **stricter** of the two.
 
@@ -990,7 +990,7 @@ time**. They are independent, and the tighter one wins:
   is not an extension.
 - A Critical or KEV-listed vulnerability found in a release candidate blocks that release outright.
 - Missing an SLA requires a written exception per
-  [CoE Audit Framework §8](./coe-audit-framework.md), approved by the Security Lead, with a
+  [CoE Audit Framework §8](../../governance/coe-audit-framework.md#8-exception-process), approved by the Security Lead, with a
   compensating control and a fixed expiry date. Exceptions do not renew silently.
 
 ### 18.3 Response process
@@ -1021,7 +1021,7 @@ under-reporting publicly cannot be undone.
 ## 19. Compliance Mapping
 
 This checklist provides the technical evidence for the compliance obligations tracked in
-[CoE Audit Framework §3](./coe-audit-framework.md).
+[CoE Audit Framework §3](../../governance/coe-audit-framework.md#3-compliance-standards).
 
 ### 19.1 ISO/IEC 27001:2022 Annex A
 
@@ -1116,7 +1116,7 @@ Cache-Control: no-store          (on authenticated responses)
 | Document | Purpose |
 |---|---|
 | [CoE Security Checklist](./security-audit-checklist.md) | **The short version** — 231 lines, for pull-request and sprint review |
-| [CoE Audit Framework](./coe-audit-framework.md) | Audit scope, schedule, severity, evidence, exception process |
+| [CoE Audit Framework](../../governance/coe-audit-framework.md) | Audit scope, schedule, severity, evidence, exception process |
 | [Secure Engineering](../../engineering-academy/00-engineering-foundations/08-secure-engineering.md) | Foundation-level training and review triggers |
 | [AI Era Coding Guidelines](../../standards/general/ai-era-coding-guidelines.md) | Red Zone rules and AI usage disclosure |
 | [AI Team Best Practices](../../ai/guides/ai-team-best-practices.md) | Team-level AI working agreements |
@@ -1160,7 +1160,7 @@ Cache-Control: no-store          (on authenticated responses)
 
 | Version | Date | Changes |
 |---|---|---|
-| 2.0-draft | September 2026 | Review fixes. Added section anchors to all cross-document links. Corrected password requirements to [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html): 15 characters for single-factor, 8 within MFA, with work-factor minimums per algorithm, bcrypt marked legacy with its 72-byte limit, and composition rules prohibited. Scoped the public reporting route so vulnerabilities in Techversant or client systems never go to a public tracker. Made §18.2 the single authoritative vulnerability deadline, split into acknowledge/contain/remediate, with [CoE Audit Framework](./coe-audit-framework.md) §5.1/§10.3 scoped to audit findings and the stricter deadline governing overlaps; documented how release blockers interact with SLA clocks. Reframed authorization from ownership to action-on-resource and made `404` conditional on existence being confidential. Replaced signature-only upload validation with layered extension-allowlist plus content inspection. Qualified account lockout as temporary and self-clearing to remove the denial-of-service primitive. Marked both documents DRAFT pending Security Lead sign-off. |
+| 2.0-draft | September 2026 | Review fixes. Added section anchors to all cross-document links. Corrected password requirements to [NIST SP 800-63B-4](https://pages.nist.gov/800-63-4/sp800-63b.html): 15 characters for single-factor, 8 within MFA, with work-factor minimums per algorithm, bcrypt marked legacy with its 72-byte limit, and composition rules prohibited. Scoped the public reporting route so vulnerabilities in Techversant or client systems never go to a public tracker. Made §18.2 the single authoritative vulnerability deadline, split into acknowledge/contain/remediate, with [CoE Audit Framework](../../governance/coe-audit-framework.md) §5.1/§10.3 scoped to audit findings and the stricter deadline governing overlaps; documented how release blockers interact with SLA clocks. Reframed authorization from ownership to action-on-resource and made `404` conditional on existence being confidential. Replaced signature-only upload validation with layered extension-allowlist plus content inspection. Qualified account lockout as temporary and self-clearing to remove the denial-of-service primitive. Marked both documents DRAFT pending Security Lead sign-off. |
 | 2.0 | September 2026 | Restructured around [OWASP Top 10:2025](https://owasp.org/Top10/2025/) (sections 3 to 12). Added A03 Software Supply Chain Failures with CI/CD and provenance controls, A10 Mishandling of Exceptional Conditions, CSRF, multi-tenant isolation, cloud/IaC, containers, access hygiene, account recovery, machine identity, client-side integrity, webhook verification, alerting, AI/LLM security, mobile security, and compliance mapping. Added "How to Use" with the Minimum Bar, N/A handling, and evidence rules. Moved SSRF into A01. Updated password guidance to remove forced expiry, security headers to add COOP/CORP and deprecate `X-XSS-Protection`, and vulnerability prioritization to CVSS v4.0 with KEV and EPSS. Added internal and external links throughout. Fixed the malformed section 8 heading from v1.0. Split into two documents on the same day it shipped: this reference keeps the full depth, while [security-audit-checklist.md](./security-audit-checklist.md) became a 74-item working checklist, because 358 items is not usable at pull-request time. |
 | 1.0 | May 2026 | Initial release, aligned to OWASP Top 10:2021 |
 

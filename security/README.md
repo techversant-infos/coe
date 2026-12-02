@@ -1,6 +1,6 @@
 # Security
 
-> Security checklists, the audit framework and AI security guidelines.
+> Security checklists and AI security guidelines.
 
 ## Audit
 
@@ -8,7 +8,7 @@
 |----------|------------|
 | [Security Checklist](./audit/security-audit-checklist.md) | The working checklist. Run it on every feature and before every release |
 | [Security Audit Reference](./audit/security-audit-reference.md) | Why each checklist item exists, mapped to OWASP Top 10:2025, with remediation SLAs |
-| [CoE Compliance Audit Framework](./audit/coe-audit-framework.md) | How the CoE audits projects against all standards, not only security |
+| [CoE Compliance Audit Framework](../governance/coe-audit-framework.md) | How the CoE audits projects against all standards, not only security. |
 
 ## AI Security
 
