@@ -1,11 +1,11 @@
-**Version:** 1.0
+# Node.js TypeScript Code Review Checklist
+
+**Status:** Active · **Owner:** CoE Team · **Last updated:** 2026-12-03 · **Next review:** 2027-06-03
+
+**Version:** 1.1
 **Issued by:** Techversant Center of Excellence (CoE)
 **Effective Date:** November 2025
 **Contributors:** Compiled by CoE Node.js Working Group
-
-# Node.js TypeScript Code Review Checklist
-
-**Status:** Needs review · **Owner:** TBD · **Last updated:** 2025-11-11 · **Next review:** 2026-05-11
 
 Focus on what can be verified in a **diff/PR**. Use this list during every review.
 
@@ -82,5 +82,13 @@ Focus on what can be verified in a **diff/PR**. Use this list during every revie
 - OpenAPI/Swagger updated and versioned; migration notes included.
 - Runbook updated: dashboards, alerts, SLOs, escalation.
 
----
+## Using This Checklist
+
 ✅ Apply this checklist to keep services clean, secure, observable, and maintainable.
+
+## Related Documents
+
+- [Node.js TypeScript Style Guide](./nodejs-typescript-style-guide.md)
+- [Node.js TypeScript Best Practices](./nodejs-typescript-best-practices.md)
+- [REST API Best Practices](../general/rest-api-best-practices.md)
+- [Security checklist](../../security/audit/security-audit-checklist.md)

@@ -1,5 +1,7 @@
 # Discovery Workshop Questionnaire
 
+**Status:** Draft · **Owner:** CoE Team · **Last updated:** 2026-10-29 · **Next review:** 2027-04-29
+
 > Structured questions for ColdFusion discovery sessions with clients.
 
 ## Purpose

@@ -1,5 +1,7 @@
 # Legacy Application Assessment Template
 
+**Status:** Draft · **Owner:** CoE Team · **Last updated:** 2026-10-29 · **Next review:** 2027-04-29
+
 > Standard template for documenting ColdFusion application assessments.
 
 ---

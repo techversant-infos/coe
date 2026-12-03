@@ -1,6 +1,6 @@
 # 🗄️ Section 6 — Prompt for Database Schema, Table & Index Creation
 
-**Status:** Needs review · **Owner:** TBD · **Last updated:** 2026-10-29 · **Next review:** 2026-10-29
+**Status:** Active · **Owner:** CoE Team · **Last updated:** 2026-12-03 · **Next review:** 2027-03-03
 
 > **Module:** Employee Management (Create / Update / Delete / Get Employee)
 > **Purpose:** Generate a complete, production-ready database setup — schema, table, constraints, and indexes — ready to execute on a fresh database.
@@ -63,10 +63,9 @@ Deliver the following in order:
    - DEFAULT values where applicable
 
 4. CREATE INDEX statements for performance on:
-   - email         (login and search lookups)
-   - department    (filter by department queries)
-   - is_active     (active employee listing queries)
-   - joining_date  (date range report queries)
+   - department, is_active  (composite: active employees by department)
+   - joining_date           (date range report queries)
+   Do not add a separate index on email: its UNIQUE constraint already creates one.
 
 5. Add SQL comments on each field explaining its purpose.
 
@@ -100,9 +99,8 @@ Constraint: Script must run without errors on a fresh database.
 
 | Index Column | Query Type | Why Indexed |
 |-------------|-----------|-------------|
-| `email` | Login and search | Frequent lookup by email on every login |
-| `department` | Filter / GROUP BY | Common filter in department-based reports |
-| `is_active` | WHERE clause | All active employee queries filter on this |
+| `email` | Login and search | Covered by the UNIQUE constraint's index; no extra index needed |
+| `department`, `is_active` | Filter / GROUP BY | Active employees by department. A column with only two values, such as `is_active`, rarely helps as an index on its own |
 | `joining_date` | Date range queries | Reports often filter by joining period |
 
 ---
@@ -111,7 +109,7 @@ Constraint: Script must run without errors on a fresh database.
 
 - ✅ Schema creation SQL with correct database name
 - ✅ Table with all fields, correct data types, and proper constraints
-- ✅ Primary key, unique keys, and foreign key definitions
+- ✅ Primary key and unique keys
 - ✅ Index creation for all performance-critical columns
 - ✅ SQL comments explaining each field
 - ✅ Script ready to execute — no placeholder values
@@ -130,6 +128,10 @@ Constraint: Script must run without errors on a fresh database.
 | Require fresh-database compatibility | Ensures no dependencies on pre-existing objects |
 
 ---
+
+> ⚠️ **Run AI-generated SQL on a local or test database first.** Production migrations are Red Zone: written and
+> reviewed by hand, as the [AI Era Coding Guidelines](../../standards/general/ai-era-coding-guidelines.md#22-red-zone-manual-only)
+> require. Salary and contact details are personal data, so never paste real rows into a prompt.
 
 > 💡 **Pro Tip:** Replace `[Your DB — e.g., MySQL 8.4 / PostgreSQL 17]` with your actual database engine and version. The generated SQL syntax will differ between engines — always specify.
 

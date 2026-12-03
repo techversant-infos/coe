@@ -1,5 +1,7 @@
 # Engineering Standards
 
+**Status:** Active · **Owner:** CoE Team · **Last updated:** 2026-12-02 · **Next review:** 2027-06-02
+
 > Coding standards, style guides and review checklists for every Techversant stack.
 
 Use these when you write or review code. Each stack folder has the same three documents: best practices, a style

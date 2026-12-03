@@ -1,5 +1,7 @@
 # Automation Strategy
 
+**Status:** Draft · **Owner:** CoE Team · **Last updated:** 2026-10-29 · **Next review:** 2027-04-29
+
 Automation strategy answers a different question from automation scripting.
 
 - Scripting asks: "How do I automate this?"

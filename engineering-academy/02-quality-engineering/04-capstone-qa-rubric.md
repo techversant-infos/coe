@@ -1,5 +1,7 @@
 # QA Engineer Capstone Assessment Rubric
 
+**Status:** Draft · **Owner:** CoE Team · **Last updated:** 2026-10-29 · **Next review:** 2027-04-29
+
 This rubric evaluates a QA engineer's capabilities against the academy's progression model. It's used by managers and mentors to assess promotion readiness.
 
 ## Assessment Process

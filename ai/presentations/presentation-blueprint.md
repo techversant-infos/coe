@@ -1,6 +1,6 @@
 # AI Productivity Presentation — Blueprint v3
 
-**Status:** Needs review · **Owner:** TBD · **Last updated:** 2026-10-28 · **Next review:** 2026-10-28
+**Status:** Active · **Owner:** CoE Team · **Last updated:** 2026-12-03 · **Next review:** 2027-03-03
 
 **Session title:** Don't let AI work for you. Work better with AI.
 **Target:** 15 slides · 35–40 minutes
@@ -43,7 +43,7 @@
 |-------------|---------------------|
 | Setting the destination | Writing a good prompt |
 | Wrong address → wrong place | Bad prompt → useless output |
-| Saved places & preferences | CLAUDE.md / .cursorrules |
+| Saved places & preferences | CLAUDE.md / AGENTS.md |
 | Recalculating | Rewind / course correction |
 | Signal strength | Context awareness per tool |
 | Following GPS off a cliff | Blind delegation without review |
@@ -160,7 +160,7 @@ ENGAGEMENT:
 **Four pillars (2×2 icon grid):**
 
 ◉ **Shared workflow** — one process, every task, every person
-◉ **Shared context** — CLAUDE.md + .cursorrules, per project
+◉ **Shared context** — CLAUDE.md + AGENTS.md, per project
 ◉ **Clear tool roles** — Claude plans · Cursor builds · Copilot assists
 ◉ **Feedback loop** — measure what ships, learn, adjust
 
@@ -215,7 +215,10 @@ ENGAGEMENT:
 
 "Using Claude for inline autocomplete is like using your long-range GPS planner to navigate a car park. Technically it works. Complete overkill."
 
-COST POINT (for leads): "Claude Opus for simple completions costs 10× more than Copilot for the same output. Tool selection is cost discipline."
+COST POINT (for leads): "A large model for a simple completion costs more for the same output. Tool selection is cost discipline."
+
+BEFORE PRESENTING: check the AI Acceptable Use Standard's approved tools register. Don't present a tool as approved for
+client code unless the register says so.
 
 ENGAGEMENT:
 "What are you using Claude for that Copilot could handle cheaper and faster? And what should you be using Claude for that you're not?"
@@ -324,7 +327,7 @@ ENGAGEMENT:
 | Continue | Claude stopped mid-task | Picks up exactly where it left off — no drift |
 | Rewind | Wrong direction taken | Cuts the wrong path cleanly. Re-prompt correctly. |
 | /clear | Switching tasks entirely | Removes stale context. Fresh map for new destination. |
-| /compact | Context window filling | Summarises progress. Recovers ~60% context. |
+| /compact | Context window filling | Summarises progress and frees most of the context. |
 | Subagent | Repeatable specialist task | Triggers a specialist — same standards, every time |
 
 **Punchline:** "Re-prompting is not the same as recalculating."
@@ -337,15 +340,15 @@ ENGAGEMENT:
 
 ### NOTES
 
-CONTINUE: "Claude paused your auth refactor across 6 files after file 3. Type continue — it picks up at file 4, same pattern, no drift. Re-prompting restarts reasoning and can drift from what was established."
+CONTINUE: "Claude paused a refactor across 6 files after file 3. Type continue — it picks up at file 4 with the same pattern. Add a new instruction only when you want a change."
 
 REWIND: "Claude spent 3 messages rewriting your DB schema to fix a slow query. You realise it's a JOIN issue. Don't say 'ignore all that' — Claude partially carries it forward. Rewind cuts it cleanly."
 
 /CLEAR: "After 45 minutes debugging a Node.js memory leak, you start a new React component. /clear first — otherwise Claude applies backend context to frontend output. Stale context is invisible but real."
 
-/COMPACT: "An hour into building your API endpoint. Context filling. /compact — Claude summarises the agreed approach, you recover 60% context. Rule: compact before it fills, not after."
+/COMPACT: "An hour into building your API endpoint. Context filling. /compact — Claude summarises the agreed approach and frees most of the context. Rule: compact before it fills, and say what to keep."
 
-SUBAGENT: "/review triggers code-reviewer.md — pre-configured with your team rules. Same standards every PR. Automatically."
+SUBAGENT: "/team-review runs code-reviewer.md — pre-configured with your team rules. Same standards every PR."
 
 ENGAGEMENT:
 "Raise your hand if you've ever said 'ignore all that' to Claude after it went the wrong direction."
@@ -422,7 +425,7 @@ Then reveal the strong version. More memorable than any explanation.
 ◉ No CLAUDE.md → re-explain every session
 
 **What keeps signal strong:**
-◉ `/compact` before context fills → ~60% recovered
+◉ `/compact` before context fills, and say what to keep
 ◉ `/clear` when switching tasks
 ◉ Reference line numbers, not whole files
 ◉ One task per prompt
@@ -463,14 +466,14 @@ ENGAGEMENT:
 
 ```
 project/
-├── CLAUDE.md              ← Claude's route preference
-├── .cursorrules           ← Cursor's driving style
+├── AGENTS.md              ← Every tool's route preference
+├── CLAUDE.md              ← Claude's, imports AGENTS.md
 └── .claude/
     ├── agents/
-    │   ├── code-reviewer.md    ← /review
+    │   ├── code-reviewer.md    ← /team-review
     │   └── test-generator.md  ← /gen-tests
     └── commands/
-        └── review.md
+        └── team-review.md
 ```
 
 **What each file does (compact table):**
@@ -478,7 +481,7 @@ project/
 | File | What AI learns |
 |------|---------------|
 | CLAUDE.md | Stack, patterns, off-limits zones |
-| .cursorrules | Coding style, framework conventions |
+| AGENTS.md | Coding style and conventions, for every AI tool |
 | agents/ | Repeatable specialist workflows |
 | commands/ | One-command team standards |
 
@@ -533,7 +536,7 @@ ENGAGEMENT:
 ◉ Duplicates a file that already exists
 ◉ Recommends a pattern you explicitly don't use
 
-**Fix:** CLAUDE.md + .cursorrules remove most of this.
+**Fix:** CLAUDE.md + AGENTS.md remove most of this.
 
 ### INFOGRAPHIC
 
@@ -545,7 +548,7 @@ ENGAGEMENT:
 
 "Cursor with a well-indexed codebase is the most context-aware tool you have. But indexed doesn't mean understood — it means searchable. It still needs guidance on what matters."
 
-"Claude has no memory between sessions unless you use Projects or CLAUDE.md. Every new chat is a blank slate. That's not a bug. It's why CLAUDE.md exists."
+"Claude has no memory between sessions unless you use Projects, memory or CLAUDE.md. Every new chat is a blank slate. That's not a bug. It's why CLAUDE.md exists."
 
 GPS TIE-IN: "GPS can't see road closures that happened 10 minutes ago. It can't see the local knowledge you have. It works with what it has. So does AI — and you need to know what 'what it has' actually means."
 
@@ -570,7 +573,7 @@ ENGAGEMENT:
 | Gate 2 — Human Review | Developer / Lead | Business logic, security, architecture fit |
 
 **The cost of skipping Gate 2:**
-> Dev = 1× · Review = 2× · Staging = 5× · Production = 10×
+> Dev = 1× · Review = 2× · Staging = 5× · Production = 10× (illustrative: the later a bug is found, the more it costs)
 
 **Testing rule:**
 ◉ Tests written alongside code — not after
@@ -660,7 +663,7 @@ Follow: "What's one task you're fully delegating right now that should probably 
 |-------|---------|
 | Review and understand every output | Deploy because it compiles |
 | Use CLAUDE.md on every project | Skip human review — "AI checked it" |
-| Tag PRs: ai-assisted + tool used | Let AI make architecture decisions |
+| Tag commits and PRs: ai-assisted + tool used | Let AI make architecture decisions |
 | Log AI wins and failures in retros | Paste client data into public tools |
 
 **Escalation rule:**

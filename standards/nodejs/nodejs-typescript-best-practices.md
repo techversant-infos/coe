@@ -1,11 +1,11 @@
-**Version:** 1.0
+# Node.js TypeScript Best Practices: The Ultimate Survival Guide
+
+**Status:** Active · **Owner:** CoE Team · **Last updated:** 2026-12-03 · **Next review:** 2027-06-03
+
+**Version:** 1.1
 **Issued by:** Techversant Center of Excellence (CoE)
 **Effective Date:** November 2025
 **Contributors:** Compiled by CoE Node.js Working Group
-
-# Node.js TypeScript Best Practices: The Ultimate Survival Guide
-
-**Status:** Needs review · **Owner:** TBD · **Last updated:** 2025-11-11 · **Next review:** 2026-05-11
 
 *How to build services that are boring to operate (in the best way).*
 
@@ -38,6 +38,8 @@ Great services are built for **change** and **failure**. Design for clarity, tes
 - Keep controllers thin; business rules live in services and domain models.
 - Inject dependencies (repo, cache, clock, uuid) for testability.
 - Split monorepos with workspaces (pnpm/npm) and **per-service ownership**.
+- Run a long-term support (LTS) release of Node.js that still gets security fixes, and use the same version
+  locally, in CI and in production.
 
 ## Configuration & Secrets
 
@@ -47,10 +49,10 @@ Great services are built for **change** and **failure**. Design for clarity, tes
 
 ## Validation & DTOs
 
-- Validate at edges with **Zod** and infer types:
+- Validate at edges with **Zod** (version 4 syntax below) and infer types:
 
 ```ts
-const CreateUser = z.object({ email: z.string().email(), name: z.string().min(1) });
+const CreateUser = z.object({ email: z.email(), name: z.string().min(1) });
 type CreateUser = z.infer<typeof CreateUser>;
 ```
 
@@ -59,7 +61,7 @@ type CreateUser = z.infer<typeof CreateUser>;
 ## Error Handling
 
 - Domain errors are explicit. Convert to transport errors at edges.
-- Add an **error id** to responses; log stack traces server-side only.
+- Add the request's **trace id** to error responses; log stack traces server-side only.
 - Never expose internal messages or stack traces to clients.
 
 ## Logging & Observability
@@ -71,10 +73,10 @@ type CreateUser = z.infer<typeof CreateUser>;
 ## HTTP APIs
 
 - Idempotency for POST where clients might retry.
-- Pagination and filtering; consistent error shape:
+- Pagination and filtering; use the error envelope from the [REST API standard](../general/rest-api-best-practices.md#52-error-response-format):
 
 ```json
-{ "error": { "id": "abc123", "code": "NOT_FOUND", "message": "..." } }
+{ "success": false, "error": { "code": "NOT_FOUND", "message": "Customer not found.", "traceId": "abc123" } }
 ```
 
 - Document with **OpenAPI**; keep examples real and testable.
@@ -142,3 +144,9 @@ For a more detailed explanation and extended best practices, refer to the offici
 👉 [**Node.js Best Practices — Detailed Reference (Google Docs)**](https://docs.google.com/document/d/1sXKJd0gX5ejmOo1BVAVbJNuGf2cZyVJv/edit?usp=sharing&ouid=110772354547577566076&rtpof=true&sd=true)
 
 This document expands upon the topics covered here with additional architecture patterns, coding standards, and DevSecOps recommendations.
+
+## Related Documents
+
+- [Node.js TypeScript Style Guide](./nodejs-typescript-style-guide.md)
+- [Node.js TypeScript Code Review Checklist](./nodejs-typescript-code-review-checklist.md)
+- [Security checklist](../../security/audit/security-audit-checklist.md)

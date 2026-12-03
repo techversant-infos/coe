@@ -1,12 +1,11 @@
+# ColdFusion Style Guide (Techversant CoE)
 
-**Version:** 1.0  
+**Status:** Active · **Owner:** CoE Team · **Last updated:** 2026-12-03 · **Next review:** 2027-06-03
+
+**Version:** 1.1  
 **Issued by:** Techversant Center of Excellence (CoE)  
 **Effective Date:** November 2025  
 **Contributors:** Nandu S, Aswathy S, Deepak Jose, Lajin M J  
-
-# ColdFusion Style Guide (Techversant CoE)
-
-**Status:** Needs review · **Owner:** TBD · **Last updated:** 2026-10-28 · **Next review:** 2026-10-28
 
 ## 📚 Table of Contents
 
@@ -136,7 +135,7 @@ component accessors="true" {
 
 ### Modern Syntax Tips
 
-- **Null Coalescing:** `var name = user.name ?: "Guest";`
+- **Elvis operator (default when null):** `var name = user.name ?: "Guest";`
 - **Safe Navigation:** `var name = user?.profile?.name ?: "";`
 - **Arrow Functions:** `activeUsers = users.filter(u => u.isActive);`
 
@@ -226,7 +225,7 @@ component singleton accessors="true" {
 ### Guidelines
 
 - Follow **Single Responsibility Principle**.  
-- Use **dependency injection** (WireBox/ColdSpring).  
+- Use **dependency injection** (WireBox or DI/1).  
 - Keep components **stateless**.  
 - Document **public methods** with annotations.  
 - Use **interfaces** for major contracts.
@@ -236,16 +235,24 @@ component singleton accessors="true" {
 ### Structured Approach
 
 ```cfscript
+// Plain CFML. In a ColdBox handler, use the framework's response helpers instead.
+private void function sendError(required numeric status, required string code, required string message) {
+  cfheader(statusCode=arguments.status);
+  cfcontent(type="application/json");
+  // Quoted keys keep their case when serialised
+  writeOutput(serializeJSON({ "success": false, "error": { "code": arguments.code, "message": arguments.message } }));
+}
+
 try {
   var result = service.process(data);
 } catch (ValidationException e) {
-  response.status(400).json({ error: "Validation failed", details: e.details });
+  sendError(400, "VALIDATION_ERROR", "Validation failed.");
 } catch (DatabaseException e) {
   log.error("Database error", e);
-  response.status(500).json({ error: "Database operation failed" });
+  sendError(500, "SERVER_ERROR", "Something went wrong. Try again later.");
 } catch (any e) {
   log.error("Unexpected error", e);
-  response.status(500).json({ error: "An unexpected error occurred" });
+  sendError(500, "SERVER_ERROR", "Something went wrong. Try again later.");
 }
 ```
 
@@ -272,15 +279,22 @@ try {
 ## 11. Modern CFML Features
 
 - **Functional Array/Struct Methods:** `users.filter(u => u.isActive).map(u => u.name)`  
-- **Spread Operator:** `var all = [...arr1, ...arr2]`  
+- **Spread Operator:** `var all = [...arr1, ...arr2]`, where your engine supports it. Check its documentation first.  
 - **Closures & Arrow Functions** for concise callbacks.  
 - **Member Functions:** `array.each(i => process(i))`  
 - **Implicit Structs/Arrays:** `{key: "value"}` and `[1,2,3]`  
 
 > 🎯 Target **Lucee 6.2+** or **Adobe ColdFusion 2023+** to leverage these capabilities. Both are supported
-> releases. Lucee 5.4 support ended on 2025-12-31 and ColdFusion 2021 extended support ends on 2026-11-10.
+> releases. Lucee 5.4 support ended on 2025-12-31 and ColdFusion 2021 extended support ended on 2026-11-10.
 
 ## 12. Final Thoughts
 
 This guide defines the **Techversant ColdFusion Code Standard** — a living reference designed to keep our CFML projects modern, maintainable, and secure.  
 > 🧠 *Code is read far more often than it is written. Write for clarity — for your teammates and your future self.*  
+
+## Related Documents
+
+- [ColdFusion Best Practices](./coldfusion-best-practices.md)
+- [ColdFusion Code Review Checklist](./coldfusion-code-review-checklist.md)
+- [ColdFusion and CFML Back-End Roadmap](../../engineering-academy/01-software-engineering/01-backend/coldfusion/README.md)
+- [Security checklist](../../security/audit/security-audit-checklist.md)

@@ -1,11 +1,11 @@
-**Version:** 1.0  
+# ColdFusion Best Practices: The Ultimate Survival Guide  
+
+**Status:** Active · **Owner:** CoE Team · **Last updated:** 2026-12-03 · **Next review:** 2027-06-03
+
+**Version:** 1.1  
 **Issued by:** Techversant Center of Excellence (CoE)  
 **Effective Date:** November 2025  
 **Contributors:** Nandu S, Aswathy S, Deepak Jose, Lajin M J  
-
-# ColdFusion Best Practices: The Ultimate Survival Guide  
-
-**Status:** Needs review · **Owner:** TBD · **Last updated:** 2025-11-12 · **Next review:** 2026-05-12
 
 *How to write ColdFusion code that doesn’t make you want to scream into a pillow.*
 
@@ -50,25 +50,23 @@ component {
   this.sessionManagement = true;
   this.clientManagement = false;
 
-  // 2. App startup (pre-flight)
+  // 2. App startup (pre-flight): load settings and create shared services once.
+  // A component can define onApplicationStart() only once.
   function onApplicationStart() {
-    application.config = configService.load();
-    return true;
-  }
-
-  // 3. Request security
-  function onRequestStart(string targetPage) {
-    if (url.keyExists("debug") && !isLocalHost()) {
-      throw("Debug mode disabled in production");
-    }
-  }
-
-  // 4. Dependency Injection (manual or framework)
-  function onApplicationStart() {
+    application.config = new models.ConfigService().load();
     application.services = {
       userService = new models.UserService(),
       logger = new models.Logger()
     };
+    return true;
+  }
+
+  // 3. Request security: refuse debug requests outside local development
+  function onRequestStart(string targetPage) {
+    if (url.keyExists("debug") && application.config.environment != "local") {
+      throw(type="Security.DebugDisabled", message="Debug mode is disabled outside local development");
+    }
+    return true;
   }
 }
 ```
@@ -81,10 +79,10 @@ Scopes are like rooms in your house — put things where they belong.
 
 | Scope | Lifespan | Analogy | Use For |
 |-------|-----------|----------|----------|
-| `variables` | current request | junk drawer | temporary values |
+| `variables` | page request, or the CFC instance | junk drawer | private values in a page or component |
 | `arguments` | function call | grocery list | parameters |
 | `local` | function execution | post-it notes | scoped variables |
-| `this` | CFC instance | ID card | properties/methods |
+| `this` | CFC instance | ID card | public properties/methods |
 | `session` | user session | backpack | user data |
 | `application` | app lifetime | fridge | shared data |
 | `request` | one request | takeout menu | temp data passing |
@@ -111,17 +109,14 @@ cflock(type="exclusive", scope="application") {
 Security is like brushing your teeth — skip it, and things get painful fast.
 
 ```cfscript
-// Sanitize input
-function saveComment(required string comment) {
-  arguments.comment = sanitizeHTML(arguments.comment);
-}
-
-// Password hashing
+// Password hashing: never use hash() with SHA-512 or any other fast hash, because stolen
+// hashes are cheap to crack. Use a slow, salted password hash such as bcrypt or Argon2id.
+// This example uses the BCrypt module from ForgeBox, injected as variables.bcrypt.
 function setPassword(required string password) {
-  variables.password = hash(password & application.salt, "SHA-512");
+  variables.passwordHash = bcrypt.hashPassword(arguments.password);
 }
 
-// Validate uploads
+// Validate uploads: also check the MIME type and size, and store files outside the web root
 if (!arrayContains(["jpg","pdf","png"], fileExt)) {
   throw("Invalid file type");
 }
@@ -130,7 +125,7 @@ if (!arrayContains(["jpg","pdf","png"], fileExt)) {
 ### Security Checklist:
 
 ✅ Use `<cfqueryparam>` in **every** query  
-✅ Set `secureJSON="true"` in `Application.cfc`  
+✅ Hash passwords with bcrypt or Argon2id, never with `hash()`  
 ✅ Block direct CFC access via `onRequestStart()`  
 ✅ Escape output with `encodeForHTML()` / `encodeForJavaScript()`
 
@@ -161,7 +156,7 @@ queryExecute("
   FROM users u
   LEFT JOIN orders o ON u.id = o.user_id
   WHERE u.id IN (:ids)
-", { ids: { value: listToArray(userIDs), list: true } });
+", { ids: { value: userIDs, cfsqltype: "cf_sql_integer", list: true } });
 ```
 
 ## ⚡ Performance: Need for Speed
@@ -244,7 +239,7 @@ try {
 
 ```coldfusion
 cflog(
-  text = "Payment failed for user #userID#. Error: #e.message# | Input: #serializeJSON(form)#",
+  text = "Payment failed for user #userID#, order #orderID#. Error: #e.message#",
   file = "payment",
   type = "error"
 );
@@ -257,11 +252,12 @@ cflog(
 - When (Timestamps)  
 - Where (Page or module)  
 
+🚫 **Never log** passwords, card numbers, tokens or a whole `form` scope.
+
 ## 🔍 Debugging: Becoming a Code Detective
 
 ```coldfusion
-writeDump(var=local, label="LOCAL SCOPE", abort=true);
-logService.search("error", date=now());
+writeDump(var=local, label="LOCAL SCOPE", abort=true); // local machine only, never in committed code
 ```
 
 **Pro Tips:**
@@ -310,13 +306,14 @@ component extends="testbox.system.BaseSpec" {
 
 ## 🌿 Environment Management
 
-```coldfusion
-// environment.properties (git ignored)
-db.url=jdbc:mysql://localhost:3306/dev_db
-```
+Settings that change between environments come from environment variables, never from code. Keep local values in
+a `.env` file that is listed in `.gitignore`, and commit a `.env.example`. ColdBox apps read them with
+`getSystemSetting()`.
 
 ```coldfusion
-this.datasource = configLoader.get("db.url", detectEnvironment());
+// Application.cfc: works on Lucee and Adobe ColdFusion
+variables.env = createObject("java", "java.lang.System").getenv();
+this.datasource = variables.env.get("APP_DATASOURCE") ?: "app_dev";
 ```
 
 ## 🛠️ Starting a New Project
@@ -349,10 +346,13 @@ name: Deploy
 
 # ----------------------------------------------------------
 # Trigger: when this workflow should run
-# Here, it runs on every 'push' event to any branch.
-# You can change this to 'on: [push, pull_request]' or specify branches.
+# Tests run on every pull request. A release tag such as v2.4.0
+# deploys to production, as the Git Workflow standard requires.
 # ----------------------------------------------------------
-on: [push]
+on:
+  pull_request:
+  push:
+    tags: ["v*"]
 
 # ----------------------------------------------------------
 # Jobs define the sequence of tasks to run.
@@ -367,7 +367,7 @@ jobs:
       # This downloads your repository files into the runner
       # so the workflow can access and execute them.
       # ----------------------------------------------------------
-      - uses: actions/checkout@v2
+      - uses: actions/checkout@v4
 
       # ----------------------------------------------------------
       # Step 2: Run your test script
@@ -378,15 +378,15 @@ jobs:
 
       # ----------------------------------------------------------
       # Step 3: Conditional deployment
-      # 'if: success() && github.ref == 'refs/heads/main'' means:
+      # The 'if' condition means:
       #   → Only run this step if all previous steps succeeded AND
-      #   → The push was made to the 'main' branch.
+      #   → The run was started by a release tag (refs/tags/v...).
       #
       # './deploy_to_prod.sh' is your custom deployment script.
       # It will typically push code to production servers, build artifacts,
       # or trigger deployment pipelines.
       # ----------------------------------------------------------
-      - if: success() && github.ref == 'refs/heads/main'
+      - if: success() && startsWith(github.ref, 'refs/tags/v')
         run: ./deploy_to_prod.sh
 
 ```
@@ -417,3 +417,10 @@ Good ColdFusion isn’t about being flashy — it’s about:
 > — *Ancient Developer Proverb (Probably)*  
 
 🚀 Go from **dev** to **legend**. One tag at a time.
+
+## Related Documents
+
+- [ColdFusion Style Guide](./coldfusion-style-guide.md)
+- [ColdFusion Code Review Checklist](./coldfusion-code-review-checklist.md)
+- [ColdFusion and CFML Back-End Roadmap](../../engineering-academy/01-software-engineering/01-backend/coldfusion/README.md)
+- [Security checklist](../../security/audit/security-audit-checklist.md)

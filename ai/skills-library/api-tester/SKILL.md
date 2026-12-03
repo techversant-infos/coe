@@ -1,5 +1,7 @@
 # api-tester
 
+**Status:** Draft · **Owner:** CoE Team · **Last updated:** 2026-10-29 · **Next review:** 2027-01-29
+
 Source: <https://github.com/msitarzewski/agency-agents/blob/main/testing/testing-api-tester.md>
 
 ---

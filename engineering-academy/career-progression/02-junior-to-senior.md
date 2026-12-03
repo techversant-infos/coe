@@ -1,5 +1,7 @@
 # Junior Engineer to Senior Engineer
 
+**Status:** Draft · **Owner:** CoE Team · **Last updated:** 2026-11-06 · **Next review:** 2027-05-06
+
 > **Who this is for:** Engineers who can complete assigned tasks and now need to own larger work with less supervision.
 > **Transition goal:** Move from task execution to reliable feature ownership and technical judgment inside the team.
 

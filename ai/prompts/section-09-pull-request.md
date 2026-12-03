@@ -1,6 +1,6 @@
 # 🔀 Section 9 — Prompts for Pull Request & PR Messages
 
-**Status:** Needs review · **Owner:** TBD · **Last updated:** 2026-04-21 · **Next review:** 2026-07-21
+**Status:** Active · **Owner:** CoE Team · **Last updated:** 2026-12-03 · **Next review:** 2027-03-03
 
 > **Module:** Employee Management (Create / Update / Delete / Get Employee)
 > **Purpose:** Get step-by-step Git instructions for creating a branch and raising a PR, and generate a professional PR message ready for team review.
@@ -86,6 +86,7 @@ Include ALL of these sections in the PR message:
      - [ ] Code reviewed by at least 1 peer
      - [ ] APIs tested with Postman or equivalent
      - [ ] No hardcoded credentials or sensitive data
+     - [ ] AI-assisted parts disclosed
   7. Screenshots / API response samples placeholder
   8. Notes for Reviewer (anything needing special attention)
 ```
@@ -122,7 +123,10 @@ Format: <type>(<scope>): <short description>
 | `refactor` | Code restructure, no behaviour change | `refactor(employee): extract validation logic to separate class` |
 | `docs` | Documentation updates | `docs(employee): add Swagger annotations to controller endpoints` |
 | `chore` | Build, config, or tooling changes | `chore(employee): update Maven dependencies` |
-| `perf` | Performance improvement | `perf(employee): add index on email column for faster lookups` |
+| `perf` | Performance improvement | `perf(employee): add index on joining_date for date range reports` |
+
+Tag AI-assisted commits by adding `[ai-assisted: <tool>]`, for example
+`feat(employee): add create and update REST APIs [ai-assisted: claude]`.
 
 ---
 

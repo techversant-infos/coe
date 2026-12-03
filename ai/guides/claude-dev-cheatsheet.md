@@ -1,6 +1,6 @@
 # Claude Cheat Sheet — Developer Edition
 
-**Status:** Needs review · **Owner:** TBD · **Last updated:** 2026-10-28 · **Next review:** 2026-10-28
+**Status:** Active · **Owner:** CoE Team · **Last updated:** 2026-12-03 · **Next review:** 2027-03-03
 
 **Techversant Infotech · Engineering CoE**
 *"Don't let AI work for you. Work better with AI."*
@@ -44,8 +44,8 @@
 - Paste only the relevant function + ~10 lines of surrounding context (not the whole file)
 - Use `/compact` when sessions get long — before context fills up, not after
 - Use `/clear` when switching to a completely new task
-- Tag PRs with the AI tool used: `[ai-assisted: claude]`
-- Set up `CLAUDE.md` and `.cursorrules` on every active project
+- Tag AI-assisted commits with the tool used, `[ai-assisted: claude]`, and say in the PR which parts were generated
+- Set up `AGENTS.md` (read by Cursor, Copilot, Codex and others) and a `CLAUDE.md` that imports it on every active project
 - Treat AI-generated code like a PR from a fast junior dev — review it properly
 
 ### ❌ Never Do
@@ -76,9 +76,12 @@ Definitions, examples, the three-question delegation test and the Red Zone list 
 
 | Command | When to use |
 |---------|------------|
-| `/compact` | Use before context window fills up. Saves ~60% tokens. Use proactively on long sessions. |
+| `/compact` | Use before the context window fills up. Add what to keep: `/compact keep the API decisions`. |
 | `/clear` | Switching to a completely different task. Clears all context — fresh start. |
-| `/review` | (Custom) Triggers your project's code-reviewer agent from `.claude/commands/` |
+| `/rewind` | Go back to an earlier point in the session (or press Esc twice). |
+| `/context` | See how full the context window is and what is using it. |
+| `/model` | Switch model for the current session. |
+| `/team-review` | (Custom) Runs your project's code-reviewer subagent. Custom commands live in `.claude/commands/` |
 | `/test` | (Custom) Triggers your test-generator agent — generates tests in your project's style |
 | `/doc` | (Custom) Triggers your docs-writer agent — writes docs in your project's voice |
 
@@ -91,6 +94,8 @@ Definitions, examples, the three-question delegation test and the Red Zone list 
 | **Claude Opus** | Architecture decisions, complex reasoning, critical debugging only | High |
 
 > Don't use Opus for tasks Sonnet handles well. It costs significantly more for the same output.
+
+Custom command names must not clash with built-in ones. Run `/help` to see the built-in list.
 
 ---
 
@@ -114,14 +119,12 @@ Your prompt or response
 
 **When:** Claude pauses mid-task waiting for your signal before proceeding to the next step.
 
-**Why it matters:** Typing a new prompt instead of `continue` can cause Claude to drift from the pattern it established earlier in the same task.
+**Why it matters:** A short `continue` keeps Claude on the plan it already made. A new instruction can change the plan, so add one only when you want a change.
 
 **Example:**
 > You ask Claude to refactor your auth module across 6 files. It completes files 1–3 and pauses.
 > You type: `continue`
-> Claude picks up exactly at file 4 — same approach, same naming conventions, no drift.
->
-> ❌ If you typed "yes do the rest" instead — Claude restarts its reasoning and may subtly change patterns from files 1–3.
+> Claude picks up at file 4 with the same approach and naming conventions.
 
 ---
 
@@ -129,7 +132,7 @@ Your prompt or response
 
 **When:** Claude misunderstood the requirement and went several messages in the wrong direction. Continuing to correct it drags the wrong context forward.
 
-**Why it matters:** Saying "no wait, ignore all that" in a new prompt doesn't fully clear the bad path — Claude partially carries it forward. Rewind cuts it cleanly.
+**Why it matters:** Saying "no wait, ignore all that" in a new prompt doesn't clear the bad path, because it stays in the context. Rewind (`/rewind`, or Esc twice) cuts it cleanly.
 
 **Example:**
 > You ask Claude to fix a slow PostgreSQL query. It assumes missing indexes and starts rewriting your schema across 3 messages.
@@ -161,16 +164,16 @@ Your prompt or response
 
 **When:** You've been working in the same session for a while and the context window is filling up.
 
-**Why it matters:** When the context window is full, Claude silently drops the oldest content — which could be your CLAUDE.md rules, the architecture decisions you agreed on, or the constraints you set at the start. Compact preserves what matters in a compressed form.
+**Why it matters:** When the context window is nearly full, Claude Code compacts it automatically, and the automatic summary may leave out the decisions or constraints you care about. Compacting yourself, and saying what to keep, preserves what matters.
 
 **Example:**
 > You've spent an hour building a POST `/api/orders` endpoint — schema, controller, validation, error handling.
 > Context window is getting full.
 > You type `/compact`.
 > Claude summarises: *"We're building POST /api/orders in Express with Knex. Returns 201 on success, 422 on validation failure. Controller at /src/controllers/orders.js."*
-> You get ~60% of your context back and continue writing tests and middleware without starting over.
+> You get most of your context back and continue writing tests and middleware without starting over.
 >
-> ✅ Rule: Compact **before** the window fills — not after. Once it's full, the oldest content is already gone.
+> ✅ Rule: Compact **before** the window fills, while you still choose what the summary keeps.
 
 ---
 
@@ -182,7 +185,7 @@ Your prompt or response
 
 **Example:**
 > You finish writing a new service class and want it reviewed.
-> You type `/review` — this triggers your `code-reviewer.md` subagent.
+> You type `/team-review` — this runs your `code-reviewer.md` subagent.
 > The subagent is pre-configured with your team's rules:
 > *"Flag any raw SQL, check for missing try/catch, verify no sensitive data is logged, confirm error responses match our 4xx format."*
 > It reviews with those exact rules — every time, consistently — without you typing them again.
@@ -202,7 +205,7 @@ Your prompt or response
 | Claude went the wrong direction (2+ messages deep) | `rewind` |
 | Switching to a completely different task | `/clear` |
 | Long session, context window filling up | `/compact` |
-| Repeated task that needs consistent standards | subagent (`/review`, `/test`, `/doc`) |
+| Repeated task that needs consistent standards | subagent (`/team-review`, `/test`, `/doc`) |
 
 ---
 
@@ -212,13 +215,13 @@ Your prompt or response
 
 ```
 your-project/
-├── CLAUDE.md                        ← Claude reads this automatically at session start
-├── .cursorrules                     ← Cursor behaviour rules
+├── AGENTS.md                        ← Shared rules for every AI tool (Cursor, Copilot, Codex)
+├── CLAUDE.md                        ← Claude reads this at session start; imports AGENTS.md with @AGENTS.md
 ├── .github/
 │   └── copilot-instructions.md      ← Copilot workspace context
 └── .claude/
     ├── agents/
-    │   ├── code-reviewer.md         ← /review — reviews PRs to your standards
+    │   ├── code-reviewer.md         ← /team-review — reviews PRs to your standards
     │   ├── test-generator.md        ← /test — generates tests your way
     │   └── docs-writer.md           ← /doc — writes docs in your voice
     └── commands/
@@ -234,7 +237,7 @@ Style: ESLint Airbnb, async/await only, no raw SQL (use Knex)
 Test framework: Jest + Supertest
 Patterns: logger.info('msg', { context }), Knex for queries
 Off-limits: /src/auth/, /src/middleware/security.js
-Branch convention: feature/TICKET-123-short-description
+Branch convention: feature/<type>-<JIRA-ID>-<description>, e.g. feature/add-ICF-102-login
 PR convention: always include what was changed + why
 ```
 
@@ -244,6 +247,9 @@ PR convention: always include what was changed + why
 ---
 
 ## 6. TOOL SELECTION — RIGHT TOOL, RIGHT TASK
+
+Use only the tools the [AI Acceptable Use Standard](../../standards/general/ai-acceptable-use.md#2-approved-tools-register) approves for the data involved. The standard
+is still a draft; until it is approved, ask the CoE lead before any AI tool sees client or other non-public code.
 
 | Task | Best Tool |
 |------|----------|
@@ -327,7 +333,7 @@ AI-Generated Code
 | Rule | Details |
 |------|---------|
 | **Review everything** | All AI-generated code gets human review before merge. No exceptions. |
-| **Tag your PRs** | Add `[ai-assisted: claude]` + which sections were generated |
+| **Tag your work** | Tag commits `[ai-assisted: claude]` and say in the PR which sections were generated |
 | **No secrets in prompts** | No credentials, API keys, `.env`, or client data — ever |
 | **Red Zone = manual only** | Auth, encryption, PII, payments, prod migrations — always human |
 | **Escalate if unsure** | AI suggests something you can't explain → escalate to lead, don't commit |
@@ -335,5 +341,10 @@ AI-Generated Code
 
 ---
 
-*Techversant Infotech · Engineering CoE · April 2026*
-*For the full playbook and governance guide — refer to the AI F1 Playbook presentation.*
+## Related Documents
+
+- [AI Usage Standards](./ai-team-best-practices.md)
+- [Claude Code Token Efficiency and Model Routing Guide](./claude-code-token-usage-guide.md)
+- [AI Era Coding Guidelines](../../standards/general/ai-era-coding-guidelines.md)
+- [AI Acceptable Use Standard](../../standards/general/ai-acceptable-use.md)
+- [AI Productivity Presentation Blueprint](../presentations/presentation-blueprint.md)

@@ -32,18 +32,24 @@ coe/
 | [security](./security/README.md) | OWASP Top 10:2025 checklist and reference, AI security |
 | [governance](./governance/README.md) | Application review mandate and checklist, project scorecard, decision record and tech debt templates, CoE audit framework |
 | [ai](./ai/README.md) | Usage standards, Claude cheat sheet, prompt handbook, skills library |
-| [engineering-academy](./engineering-academy/README.md) | Disciplines 00 to 07, learning levels, career progression |
+| [engineering-academy](./engineering-academy/README.md) | Disciplines 00 to 08, learning levels, career progression |
 
 ## Document Status
 
 Every standard, security document, AI guide and academy README starts with a status line:
 
 ```text
-**Status:** Needs review · **Owner:** TBD · **Last updated:** 2025-11-13 · **Next review:** 2026-05-13
+**Status:** Active · **Owner:** CoE Team · **Last updated:** 2026-12-03 · **Next review:** 2027-06-03
 ```
 
-`Needs review` means a full review is due or overdue. Use the document, but check versions and dates before you rely
-on them.
+| Status | Meaning |
+|--------|---------|
+| Draft | Written and in use as guidance, but not yet approved as a rule |
+| Active | Approved and current |
+| Planned | Agreed but not written yet |
+| Needs review | The review date has passed. Use the document, but check versions and dates before you rely on them |
+
+The [Contributing guide](./CONTRIBUTING.md#required-status-line) sets the review interval for each folder.
 
 ## Contributing
 

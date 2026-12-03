@@ -1,8 +1,8 @@
 # PHP Best Practices & Modern Development Standards  
 
-**Status:** Needs review · **Owner:** TBD · **Last updated:** 2026-10-29 · **Next review:** 2026-10-29
+**Status:** Active · **Owner:** CoE Team · **Last updated:** 2026-12-03 · **Next review:** 2027-06-03
 
-**Version:** 1.1
+**Version:** 1.2
 **Issued by:** Techversant Center of Excellence (CoE)  
 **Effective Date:** November 2025  
 **Prepared by:** Vishnu Soman, Lajin M. J.
@@ -16,14 +16,12 @@
 
 Modern PHP development standards for all Techversant projects, aligned to **Clean Code, Security, Scalability, AI‑assisted Development, and DevSecOps automation**. Applies to **Developers, Leads, Architects, QA, and DevOps**.
 
-> “Code is not written for machines to execute; it’s written for humans to understand.” — Martin Fowler
-
 ---
 
 ## 2. Clean Code Principles
 
 - Follow **SOLID** and **DRY**; keep functions cohesive and short.
-- Enforce **PSR‑12** style via PHP_CodeSniffer/Rector.
+- Enforce **PSR-12**, or its successor PER Coding Style, with PHP_CodeSniffer or PHP-CS-Fixer.
 - Put `declare(strict_types=1);` at the top of **every** PHP file.
 - Prefer **readonly properties**, **enums**, and **Value Objects/DTOs** to primitives.
 - Type everything: parameters, returns, properties; annotate with PHPDoc when needed.
@@ -199,7 +197,7 @@ Log::channel('stack')->info('User registration', [
 
 ## 9. DevOps, CI/CD & Deployment Standards
 
-- Containerize apps with **Docker**; pin PHP to **8.3+**; keep images minimal.
+- Containerize apps with **Docker**; pin a PHP version that still gets security fixes, **8.4 or later** for new projects; keep images minimal.
 - Git workflow: feature branch → PR to `dev` → `staging` → `main`, and a tag deploys to production
   ([Git Workflow](../git/git-workflow.md)); require approvals & green pipelines.
 - Pipelines must run: install, static analysis, tests, **composer audit**, artifact build, deploy, smoke tests.
@@ -217,7 +215,7 @@ jobs:
       - uses: actions/checkout@v4
       - uses: shivammathur/setup-php@v2
         with:
-          php-version: '8.3'
+          php-version: '8.4'
           coverage: none
       - run: composer install --no-interaction --no-progress
       - run: vendor/bin/phpstan analyse
@@ -229,15 +227,16 @@ jobs:
 
 ## 10. AI‑Assisted Development
 
-- Use **Copilot/Cursor/ChatGPT Enterprise** for scaffolding, refactors, and test generation **with human review**.
-- Never paste secrets or proprietary logic into prompts.
-- Tag commits that include generated code: `[AI-Assisted]`.
+- Use only the AI tools and data classes the [AI Acceptable Use Standard](../general/ai-acceptable-use.md#2-approved-tools-register)
+  approves, and review every line, as the [AI Era Coding Guidelines](../general/ai-era-coding-guidelines.md) require.
+- Never include secrets, client data or proprietary logic in prompts.
+- Tag AI-assisted commits `[ai-assisted: <tool>]`.
 - Use AI to propose **performance/security** improvements; engineers decide and document.
 
 ### 💡 Example
 
 ```bash
-git commit -m "[AI-Assisted] Refactor OrderController for SRP and add missing tests"
+git commit -m "refactor(orders): move order rules out of OrderController [ai-assisted: claude]"
 ```
 
 > “AI is your co‑pilot, not your autopilot.”
@@ -269,3 +268,10 @@ public function test_user_cannot_access_admin_route(): void
 > “Code well. Test deeply. Sleep peacefully.”
 
 **Document Owner:** Techversant CoE
+
+## Related Documents
+
+- [PHP Coding Standards](./php-coding-standards.md)
+- [Laravel Developer Roadmap](../../engineering-academy/01-software-engineering/01-backend/laravel/README.md)
+- [REST API Best Practices](../general/rest-api-best-practices.md)
+- [Security checklist](../../security/audit/security-audit-checklist.md)

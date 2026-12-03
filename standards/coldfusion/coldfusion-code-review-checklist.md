@@ -1,12 +1,11 @@
+# ColdFusion Code Review Checklist
 
-**Version:** 1.0  
+**Status:** Active · **Owner:** CoE Team · **Last updated:** 2026-12-03 · **Next review:** 2027-06-03
+
+**Version:** 1.1  
 **Issued by:** Techversant Center of Excellence (CoE)  
 **Effective Date:** November 2025  
 **Contributors:** Nandu S
-
-# ColdFusion Code Review Checklist
-
-**Status:** Needs review · **Owner:** TBD · **Last updated:** 2025-11-10 · **Next review:** 2026-05-10
 
 The following checklist focuses on what reviewers can verify directly in a **code diff** or **pull request**.
 
@@ -15,7 +14,7 @@ The following checklist focuses on what reviewers can verify directly in a **cod
 - CFCs live in logical packages/folders reflecting their responsibility (e.g., `/services`, `/models`).
 - File, component, and function names are **descriptive and consistently cased**.
 - Each CFC or function adheres to the **Single Responsibility Principle (SRP)**.
-- `output="false"` is set on all CFCs/CFMs unless explicit output is required.
+- `output="false"` is set on components and functions unless they must write output.
 - Large templates or components are **modularized** into smaller includes/components.
 
 ## ⚙️ 2. Component Implementation
@@ -31,7 +30,7 @@ The following checklist focuses on what reviewers can verify directly in a **cod
 - **CFScript** is preferred; tags are used only when clearer or necessary.
 - Use **implicit struct/array literals** (`{}`, `[]`) instead of `structNew()` or `arrayNew()`.
 - Replace `isDefined()` with **`structKeyExists()`**; use **null-safe (`?.`)** and **Elvis (`?:`)** operators.
-- Avoid **unsafe dynamic evaluation** (`evaluate()`, `cfexecute()`) unless justified.
+- Avoid `evaluate()` and `cfexecute` unless justified and reviewed: both can run attacker-controlled input.
 - Prefer **switch/case** over long `if/elseif` chains.
 
 ## 🗄️ 4. Database Interaction
@@ -76,6 +75,7 @@ The following checklist focuses on what reviewers can verify directly in a **cod
 ## 🌐 9. API / Remote Services
 
 - Remote methods declare **parameter hints** and **return types** for clarity.
+- Remote methods (`access="remote"`) check authentication and authorisation, because anyone can call them by URL.
 - All incoming parameters are validated for **type**, **format**, and **length**.
 - Responses include appropriate **Content-Type headers** (`application/json`, etc.).
 - Secrets, tokens, or passwords are **never logged** or returned in responses.
@@ -90,12 +90,20 @@ The following checklist focuses on what reviewers can verify directly in a **cod
 
 ## 🧩 11. Miscellaneous Code Checks
 
-- No **deprecated tags or functions** (`cfchart` old attrs, `cfdocumentitem`, etc.).
+- No **deprecated tags or functions**. Check the deprecated features list for your engine version, for example the
+  old AJAX user interface tags such as `cfgrid` and `cfwindow`.
 - Application lifecycle methods (`onApplicationStart`, `onRequestStart`, etc.) are **efficient**.
-- `this.secureJSON` and `this.secureJSONPrefix` are used for JSON responses.
 - No hard-coded credentials or paths exist in the codebase.
 - Version control ignores compiled files, logs, and `.env` secrets.
 
----
+## Using This Checklist
+
 ✅ **Use this checklist during every code review** to catch common ColdFusion issues before merge.  
 It ensures cleaner, safer, and more maintainable applications across all Techversant ColdFusion projects.
+
+## Related Documents
+
+- [ColdFusion Style Guide](./coldfusion-style-guide.md)
+- [ColdFusion Best Practices](./coldfusion-best-practices.md)
+- [ColdFusion and CFML Back-End Roadmap](../../engineering-academy/01-software-engineering/01-backend/coldfusion/README.md)
+- [Security checklist](../../security/audit/security-audit-checklist.md)

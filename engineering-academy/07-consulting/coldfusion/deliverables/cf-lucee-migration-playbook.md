@@ -1,5 +1,7 @@
 # ColdFusion to Lucee Migration Playbook
 
+**Status:** Draft · **Owner:** CoE Team · **Last updated:** 2026-10-29 · **Next review:** 2027-04-29
+
 > Step-by-step guide for migrating Adobe ColdFusion applications to Lucee.
 
 ## Purpose
