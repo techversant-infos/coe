@@ -1,5 +1,7 @@
 # Team Lead to Architect
 
+**Status:** Draft · **Owner:** CoE Team · **Last updated:** 2026-11-06 · **Next review:** 2027-05-06
+
 > **Who this is for:** Team leads, technical leads, and principal-track engineers who need to influence system direction across teams.
 > **Transition goal:** Move from leading team delivery to shaping architecture, standards, and long-term technical direction.
 

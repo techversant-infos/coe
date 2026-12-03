@@ -1,5 +1,7 @@
 # AI Guides and Prompts
 
+**Status:** Active · **Owner:** CoE Team · **Last updated:** 2026-10-29 · **Next review:** 2027-01-29
+
 > How Techversant engineers use AI tools day to day: guides, prompt templates, reusable skills and training material.
 
 The rules themselves (human review, delegation levels, Red Zone) live in the

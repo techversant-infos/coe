@@ -1,4 +1,6 @@
-# Neural / AI Security
+# AI Security
+
+**Status:** Active · **Owner:** CoE Team · **Last updated:** 2026-12-03 · **Next review:** 2027-06-03
 
 This folder contains guidelines for securing AI/ML systems, models, and inference pipelines.
 
@@ -11,8 +13,3 @@ This folder contains guidelines for securing AI/ML systems, models, and inferenc
 ## Quick Links
 
 - [AI Security Guidelines](./ai-security-guidelines.md)
-
----
-
-**Owner:** ML Security Team
-**Review Cycle:** Quarterly

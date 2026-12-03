@@ -1,5 +1,7 @@
 # Advanced Level
 
+**Status:** Draft · **Owner:** CoE Team · **Last updated:** 2026-10-29 · **Next review:** 2027-04-29
+
 Advanced means the engineer can design solutions, handle ambiguity, and improve team practices.
 
 ## Evidence

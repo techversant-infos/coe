@@ -1,6 +1,6 @@
 # 🛠️ Developer Prompt Handbook — Employee Module
 
-**Status:** Needs review · **Owner:** TBD · **Last updated:** 2026-10-29 · **Next review:** 2026-10-29
+**Status:** Active · **Owner:** CoE Team · **Last updated:** 2026-12-03 · **Next review:** 2027-03-03
 
 > **A complete reference of AI prompts for every stage of building the Employee Management Module.**
 > Sections 4–9 are summaries here. Each one links to its own file, which holds the full prompt and tips.
@@ -44,7 +44,7 @@ You are a senior software architect.
 I am starting a new project to build an Employee Management Module.
 
 Tech Stack:
-  - Backend  : [Your language & framework — e.g., Java 17 + Spring Boot 3]
+  - Backend  : [Your language & framework — e.g., Java 25 + Spring Boot 4]
   - Database : [Your DB — e.g., MySQL 8.4]
   - Build    : [Your build tool — e.g., Maven / Gradle]
   - Testing  : [Your test framework — e.g., JUnit 5 + Mockito]
@@ -143,6 +143,9 @@ The full prompt, what it produces, and tips: **[Section 9 — Prompts for Pull R
 ## ⚠️ Developer Prompt Anti-Patterns
 
 > Avoid these common mistakes that produce poor AI output:
+>
+> Employee records are personal data. Describe fields and rules in prompts, but never paste real employee rows,
+> credentials or client data, as the [AI Era Coding Guidelines](../../standards/general/ai-era-coding-guidelines.md) require.
 
 | ❌ Bad Prompt Pattern | ✅ Fix |
 |----------------------|--------|
@@ -154,4 +157,10 @@ The full prompt, what it produces, and tips: **[Section 9 — Prompts for Pull R
 
 ---
 
-*Last updated: 27 March 2026 · Audience: Developers & Tech Leads · Module: Employee Management*
+*Audience: Developers & Tech Leads · Module: Employee Management*
+
+## Related Documents
+
+- [AI Usage Standards](../guides/ai-team-best-practices.md)
+- [REST API Best Practices](../../standards/general/rest-api-best-practices.md)
+- [Git Workflow](../../standards/git/git-workflow.md)

@@ -1,8 +1,8 @@
 # PHP Coding Standards  
 
-**Status:** Needs review · **Owner:** TBD · **Last updated:** 2026-10-29 · **Next review:** 2026-10-29
+**Status:** Active · **Owner:** CoE Team · **Last updated:** 2026-12-03 · **Next review:** 2027-06-03
 
-**Version:** 1.1  
+**Version:** 1.2  
 **Issued by:** Techversant Center of Excellence (CoE)  
 **Effective Date:** November 2025  
 **Prepared by:** Vishnu Soman, Lajin M. J.
@@ -85,7 +85,7 @@ final class UserService
 - No closing `?>` in pure PHP files.  
 - Short arrays: `['a', 'b']`.  
 - One blank line between methods.  
-- Type all parameters, returns, and properties. Enforce **PSR‑12** with PHP_CodeSniffer/Rector.
+- Type all parameters, returns, and properties. Enforce **PSR-12**, or its successor PER Coding Style, with PHP_CodeSniffer or PHP-CS-Fixer.
 
 ### 💡 Example
 
@@ -213,14 +213,15 @@ vendor/bin/phpunit --coverage-text
 
 ## 10. AI‑Assisted Development Standards
 
-- Use **Copilot/Cursor/ChatGPT** for scaffolding and refactors, but **always review**.  
-- Never include secrets or proprietary logic in prompts.  
-- Tag AI‑assisted commits `[AI-Assisted]`.
+- Use only the AI tools and data classes the [AI Acceptable Use Standard](../general/ai-acceptable-use.md#2-approved-tools-register)
+  approves, and review every line, as the [AI Era Coding Guidelines](../general/ai-era-coding-guidelines.md) require.
+- Never include secrets, client data or proprietary logic in prompts.
+- Tag AI-assisted commits `[ai-assisted: <tool>]`.
 
 ### 💡 Example
 
 ```bash
-git commit -m "[AI-Assisted] Refactor CartService for SOLID compliance"
+git commit -m "refactor(cart): split CartService by responsibility [ai-assisted: claude]"
 ```
 
 > “AI won’t replace developers — but developers using AI will replace those who don’t.”
@@ -229,7 +230,7 @@ git commit -m "[AI-Assisted] Refactor CartService for SOLID compliance"
 
 ## 11. Tooling & PHP Runtime
 
-- PHP **8.3+** required; align local, CI, and production versions.  
+- Use a PHP version that still gets security fixes, **8.4 or later** for new projects, and the same version locally, in CI and in production.  
 - Composer 2.x; enable OPcache in production.  
 - Use Docker for consistent environments; keep images minimal and pinned.
 
@@ -250,3 +251,10 @@ git commit -m "[AI-Assisted] Refactor CartService for SOLID compliance"
 **Document Owner:** Techversant CoE  
 
 > “Code like someone will maintain it after you — because someone always will.”
+
+## Related Documents
+
+- [PHP Best Practices](./php-best-practices.md)
+- [Laravel Developer Roadmap](../../engineering-academy/01-software-engineering/01-backend/laravel/README.md)
+- [REST API Best Practices](../general/rest-api-best-practices.md)
+- [Security checklist](../../security/audit/security-audit-checklist.md)

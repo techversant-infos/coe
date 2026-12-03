@@ -1,6 +1,6 @@
 # Claude Code — Token Efficiency & Model Routing Guide
 
-**Status:** Needs review · **Owner:** TBD · **Last updated:** 2026-10-28 · **Next review:** 2026-10-28
+**Status:** Active · **Owner:** CoE Team · **Last updated:** 2026-12-03 · **Next review:** 2027-03-03
 
 **Techversant CoE Initiative · Shared API Key Usage Standards**
 
@@ -40,7 +40,10 @@
 > Match the model to the complexity of the task.
 > **All tools in this section are free. No paid subscriptions required.**
 
-### Approved Free Tools
+Which tool may see which data is set by the [AI Acceptable Use Standard](../../standards/general/ai-acceptable-use.md#2-approved-tools-register). It is still a draft
+awaiting Leadership, Legal and Security approval, so this section lists the tools in use, not approved routes.
+
+### Tools in Use
 
 | Tool | Cost | Best For |
 |------|------|----------|
@@ -83,14 +86,14 @@ Is it a truly complex, multi-layered problem? → Claude Opus 5.5 (rare, justify
 curl -fsSL https://ollama.com/install.sh | sh
 
 # Pull recommended models
-ollama pull qwen2.5-coder   # Best for code tasks — start here
-ollama pull codellama        # Good fallback
+ollama pull qwen2.5-coder   # A good code model for 16 GB machines — start here
 
 # Run
 ollama run qwen2.5-coder
 ```
 
-Minimum hardware: **16GB RAM**. Works on most dev machines. Ask the CoE lead if you need help.
+Minimum hardware: **16GB RAM**. Works on most dev machines. Newer code models appear often, so check the
+[Ollama library](https://ollama.com/library) for one that fits your machine. Ask the CoE lead if you need help.
 
 ### Setting Up Codex (Free Tier)
 
@@ -104,11 +107,12 @@ Minimum hardware: **16GB RAM**. Works on most dev machines. Ask the CoE lead if 
 
 | Tool | Client / NDA Code | Internal Code |
 |------|------------------|---------------|
-| Ollama (local) | ✅ Safe — never leaves your machine | ✅ |
-| Claude (CoE key) | ✅ Safe — covered under API agreement | ✅ |
-| Codex (free tier) | ⚠️ Avoid — data goes to OpenAI servers | ✅ OK for internal |
+| Ollama (local) | Code never leaves your machine; still needs the CoE lead's agreement until the standard is approved | ✅ |
+| Claude (CoE key) | ⚠️ Only once the AI Acceptable Use Standard approves this route for client data | ✅ |
+| Codex (free tier) | ❌ No — a personal account; data goes to OpenAI servers | ✅ Public or open-source code only |
 
-**Rule of thumb: For anything under NDA or from a client repo, use Ollama or Claude only.**
+**Rule of thumb: Before any AI tool sees code under NDA or from a client repository, check the
+[approved tools register](../../standards/general/ai-acceptable-use.md#2-approved-tools-register) and the client's contract. If neither says yes, don't.**
 
 ---
 
@@ -196,6 +200,8 @@ Claude Code keeps a **running context window** within a session. This grows with
 **Best practices:**
 
 - Use `/clear` when switching to a completely different task or file.
+- Use `/compact` in a long session, and say what to keep: `/compact keep the schema decisions`.
+- Run `/context` to see how full the window is.
 - Don't repeat file contents or instructions already in the session.
 - Keep sessions task-scoped — one session per feature/bug, not one session per day.
 - If a session is getting long (15+ exchanges), consider starting fresh with a tight summary instead.
@@ -250,4 +256,8 @@ As part of the CoE initiative, token usage will be reviewed periodically. If the
 
 ---
 
-*Last updated: October 2026 (Claude 5.5 models, Codex access) · Techversant CoE Initiative*
+## Related Documents
+
+- [Claude Cheat Sheet](./claude-dev-cheatsheet.md)
+- [AI Usage Standards](./ai-team-best-practices.md)
+- [AI Acceptable Use Standard](../../standards/general/ai-acceptable-use.md)

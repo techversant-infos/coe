@@ -1,11 +1,10 @@
 
 # 🧭 Techversant Git Workflow
 
-**Status:** Needs review · **Owner:** TBD · **Last updated:** 2025-11-10 · **Next review:** 2026-05-10
+**Status:** Active · **Owner:** CoE Team · **Last updated:** 2026-12-03 · **Next review:** 2027-06-03
 
-**Version:** 1.3  
-**Maintained by:** Center of Excellence (CoE)  
-*(Updated: October 2025)*  
+**Version:** 1.4  
+**Maintained by:** Center of Excellence (CoE)
 
 A unified Git workflow for all engineering teams — Backend, Frontend, Mobile, and AI/ML.
 
@@ -19,7 +18,7 @@ A unified Git workflow for all engineering teams — Backend, Frontend, Mobile, 
 - **Build once → promote** through environments (Dev → Staging → Production).  
 - Every **production deployment must be tagged**.  
 - Follow **Conventional Commits** for clarity and automation.  
-- Never commit sensitive data — use `.gitignore` or `.nocommit`.  
+- Never commit secrets or `.env` files. Commit a `.env.example` with placeholder values, and list `.env` in `.gitignore`.  
 - Keep `.editorconfig` consistent across repositories.  
 - Regularly **sync `main` into long-lived branches** to minimize merge conflicts and ensure freshness.  
 - Prefer **feature flags** instead of keeping incomplete work unmerged.  
@@ -59,13 +58,14 @@ feat(auth): add OTP-based login
 - Added mobile-based verification
 - Updated auth controller for token generation
 
-Fixes #ICF-102
+Refs: ICF-102
 ```
 
 **Allowed types:** `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`, `ci`  
 ✅ Write meaningful commit messages.  
 ✅ Avoid commits like “minor changes” or “updated files.”  
 ✅ Use multi-line commits for clarity.  
+✅ Tag AI-assisted commits `[ai-assisted: <tool>]`, as the [AI Era Coding Guidelines](../general/ai-era-coding-guidelines.md) require.  
 
 ---
 
@@ -124,8 +124,8 @@ git push origin feature/add-ICF-102-login
 
 ## 🧭 Rebase Safety Guidelines
 
-- **Never rebase shared or pushed branches.**  
-- Use `--force-with-lease` (not `--force`) to prevent overwriting others’ work.  
+- **Never rebase a branch that someone else also works on.**  
+- After rebasing your own pushed branch, push with `--force-with-lease`, never `--force`, so you cannot overwrite work you have not seen.  
 - Announce when rebasing if multiple developers are collaborating.  
 - **Before rebase:**
 
@@ -157,7 +157,7 @@ git push origin feature/add-ICF-102-login
 | Branch Protection | Merge rules, CI checks | DevOps Lead |
 | Tag & Release | Prod approvals | PM / Tech Lead |
 | CI/CD Config | Pipelines | DevOps |
-| Security | Secrets, audit | Architect |
+| Security | Secrets, audit | Security Lead |
 | Policy | Audits | CoE |
 
 ---
@@ -169,7 +169,7 @@ git push origin feature/add-ICF-102-login
 ✅ Rotate tokens every 90 days  
 ✅ Document rollbacks  
 ✅ Maintain & test DB migration scripts regularly  
-✅ Keep `.env` & `.nocommit` updated  
+✅ Keep `.env.example` up to date  
 ✅ Maintain consistent `.editorconfig`  
 ✅ Regularly **sync long-lived branches** with `main`  
 ✅ Validate .gitattributes consistency (line endings, LF/CRLF settings).
@@ -187,3 +187,9 @@ git push origin feature/add-ICF-102-login
 - **Automated Versioning:** Use Semantic Release or standard-version for changelog & tagging.  
 - **CI Guardrails:** Block merges to `main` unless from `staging` or verified commit hash.  
 - **Audit Trails:** Store deployment metadata (tag, committer, build ID) for traceability.
+
+## Related Documents
+
+- [AI Era Coding Guidelines](../general/ai-era-coding-guidelines.md)
+- [Security checklist](../../security/audit/security-audit-checklist.md)
+- [Application Review Mandate](../../governance/application-review-mandate.md)

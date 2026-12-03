@@ -1,5 +1,7 @@
 # Proposal Boilerplates
 
+**Status:** Draft · **Owner:** CoE Team · **Last updated:** 2026-10-29 · **Next review:** 2027-04-29
+
 > Ready-to-adapt proposal templates for common ColdFusion consulting engagements.
 
 ---

@@ -1,10 +1,10 @@
 # REST API Best Practices & Style Guide  
 
-**Status:** Needs review · **Owner:** TBD · **Last updated:** 2026-10-29 · **Next review:** 2026-10-29
+**Status:** Active · **Owner:** CoE Team · **Last updated:** 2026-12-03 · **Next review:** 2027-06-03
 
-**Version:** 3.0  
+**Version:** 3.1  
 **Audience:** Backend Developers, Architects, QA  
-**Scope:** Company-wide (Framework-agnostic, reusable across all teams)**
+**Scope:** Company-wide (Framework-agnostic, reusable across all teams)
 
 ## 1. Core Principles
 
@@ -199,7 +199,8 @@ Optional for debugging:
 | **401** | Unauthorized | Invalid/expired token |
 | **403** | Forbidden | Role lacks permissions |
 | **404** | Not found | Unknown customer ID |
-| **409** | Conflict | Duplicate record, version mismatch |
+| **409** | Conflict | Duplicate record |
+| **412** | Precondition failed | `If-Match` ETag no longer matches |
 | **422** | Validation failed | Missing or invalid fields |
 | **429** | Rate limit exceeded | Too many requests |
 
@@ -208,7 +209,9 @@ Optional for debugging:
 | Code | Meaning |
 |------|---------|
 | **500** | Unexpected server failure |
-| **503** | Upstream service unavailable |
+| **502** | An upstream service returned an invalid response |
+| **503** | Service temporarily unavailable, such as overload or maintenance |
+| **504** | An upstream service did not respond in time |
 
 ## 7. Validation Error Examples
 
@@ -274,6 +277,16 @@ Optional for debugging:
 GET /customers?page=1&pageSize=20
 ```
 
+Return the paging details in `meta`, so clients know when to stop:
+
+```json
+{
+  "success": true,
+  "data": [],
+  "meta": { "page": 1, "pageSize": 20, "totalItems": 245, "totalPages": 13 }
+}
+```
+
 ### 8.2 Basic Filters
 
 ```
@@ -286,7 +299,6 @@ We use **suffix-based operator naming**, because it is:
 
 ✔ Easy to read  
 ✔ Easy to parse  
-✔ Matches Stripe, Shopify standards  
 
 #### Supported Operators
 
@@ -387,6 +399,12 @@ X-RateLimit-Remaining: 755
 X-RateLimit-Reset: 1737480912
 ```
 
+With a 429 response, also send `Retry-After` with the number of seconds to wait:
+
+```
+Retry-After: 60
+```
+
 ### 429 Error Example
 
 ```json
@@ -412,10 +430,10 @@ PUT /customers/123
 If-Match: "v7"
 ```
 
-If mismatch:
+If the ETag no longer matches, the resource changed since the client read it:
 
 ```
-409 Conflict
+412 Precondition Failed
 ```
 
 ## 12. Versioning (Detailed)
@@ -460,11 +478,15 @@ Never Log:
 
 ## 15. Deprecation Policy
 
-Include:
+Send these headers on every response from a deprecated endpoint. `Deprecation` is the date it was deprecated, as a
+Unix timestamp after `@` ([RFC 9745](https://www.rfc-editor.org/rfc/rfc9745)). `Sunset` is the date it stops
+working, as an HTTP date ([RFC 8594](https://www.rfc-editor.org/rfc/rfc8594)). `Link` points to the migration
+guide.
 
 ```
-Deprecation: true
-Sunset: 2026-01-31
+Deprecation: @1798761600
+Sunset: Wed, 30 Jun 2027 23:59:59 GMT
+Link: <https://api.company.com/docs/migrate-to-v2>; rel="deprecation"
 ```
 
 ## 16. API Review Checklist
@@ -480,3 +502,9 @@ Sunset: 2026-01-31
 - [ ] Rate limits applied  
 - [ ] OpenAPI updated  
 - [ ] Tests complete  
+
+## Related Documents
+
+- [Security checklist](../../security/audit/security-audit-checklist.md)
+- [Application Review Checklist](../../governance/application-review-checklist.md)
+- [Engineering Standards](../README.md)

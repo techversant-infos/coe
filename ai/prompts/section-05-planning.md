@@ -1,6 +1,6 @@
 # 📅 Section 5 — Prompt for Planning the Employee Module
 
-**Status:** Needs review · **Owner:** TBD · **Last updated:** 2026-04-21 · **Next review:** 2026-07-21
+**Status:** Active · **Owner:** CoE Team · **Last updated:** 2026-12-03 · **Next review:** 2027-03-03
 
 > **Module:** Employee Management (Create / Update / Delete / Get Employee)
 > **Purpose:** Generate an accurate, tailored development plan by asking all clarifying questions first — before producing any output.

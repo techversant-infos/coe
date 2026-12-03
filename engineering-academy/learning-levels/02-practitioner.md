@@ -1,5 +1,7 @@
 # Practitioner Level
 
+**Status:** Draft · **Owner:** CoE Team · **Last updated:** 2026-10-29 · **Next review:** 2027-04-29
+
 Practitioner means the engineer can deliver routine work independently with normal review.
 
 ## Evidence

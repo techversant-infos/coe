@@ -1,11 +1,11 @@
-**Version:** 1.0
+# Node.js TypeScript Style Guide (Techversant CoE)
+
+**Status:** Active · **Owner:** CoE Team · **Last updated:** 2026-12-03 · **Next review:** 2027-06-03
+
+**Version:** 1.1
 **Issued by:** Techversant Center of Excellence (CoE)
 **Effective Date:** November 2025
 **Contributors:** Compiled by CoE Node.js Working Group
-
-# Node.js TypeScript Style Guide (Techversant CoE)
-
-**Status:** Needs review · **Owner:** TBD · **Last updated:** 2025-11-11 · **Next review:** 2026-05-11
 
 ## 📚 Table of Contents
 
@@ -56,13 +56,10 @@ This guide defines how we structure, format, and write **Node.js TypeScript** co
 - `"strict": true`, `"noImplicitAny": true`, `"exactOptionalPropertyTypes": true`.
 - `"forceConsistentCasingInFileNames": true`, `"noUncheckedIndexedAccess": true`.
 - Emit source maps in non-prod; inline in unit tests.
-- Prefer **path aliases** via `tsconfig.paths.json`:
-
-```json
-{
-  "compilerOptions": { "baseUrl": ".", "paths": { "@/*": ["src/*"] } }
-}
-```
+- Run a long-term support (LTS) release of Node.js, the same version locally, in CI and in production.
+- Import aliases: TypeScript `paths` change only how the compiler finds files. They do not rewrite the emitted
+  JavaScript, so Node.js cannot resolve an `@/` import at runtime. Use relative imports, Node.js subpath imports
+  (`#` entries in the `imports` field of `package.json`), or a bundler that rewrites the aliases.
 
 ## 4. Code Formatting & Linting
 
@@ -79,7 +76,7 @@ This guide defines how we structure, format, and write **Node.js TypeScript** co
 
 ## 6. Modules & Imports
 
-- Use **ES modules**. Absolute imports via `@/…` paths.
+- Use **ES modules**. Use subpath imports (`#…`) instead of long relative paths (see section 3).
 - Group imports: stdlib, third-party, internal. No deep relative `../../..` chains.
 - Avoid default exports for domain logic; prefer named exports for tree-shaking.
 
@@ -93,7 +90,7 @@ export class NotFoundError extends DomainError { readonly code = "NOT_FOUND"; }
 ```
 
 - In HTTP, map errors to status codes in a centralized middleware.
-- Attach a **request id** and **error id** to logs and responses.
+- Attach the request's **trace id** to logs and error responses.
 
 ## 8. Logging
 
@@ -112,7 +109,8 @@ export class NotFoundError extends DomainError { readonly code = "NOT_FOUND"; }
 
 - REST: nouns + plural resources; use standard verbs and status codes.
 - Request validation at edges with **Zod/Yup**; produce typed `req.body` via inference.
-- Pagination: `?page` + `?pageSize` or cursor-based; always return `total` or `nextCursor`.
+- Pagination: `?page` + `?pageSize` or cursor-based; return the paging details in `meta`, as the
+  [REST API standard](../general/rest-api-best-practices.md#81-pagination) shows.
 - Versioning: prefix routes (`/v1`), never break old clients without deprecation plan.
 
 ## 11. Data Access
@@ -147,7 +145,7 @@ export class NotFoundError extends DomainError { readonly code = "NOT_FOUND"; }
 
 ## 15. Git & CI/CD
 
-- Branch naming: `feat/`, `fix/`, `chore/`, `docs/`, `refactor/`.
+- Branch naming: `feature/<type>-<JIRA-ID>-<description>`, as the [Git Workflow](../git/git-workflow.md#-branching-model) sets out.
 - Conventional commits; enforce PR templates and required checks.
 - CI steps: install → typecheck → lint → unit → integration → build → image scan → deploy.
 - Use **feature flags**; keep trunk deployable; practice blue/green or canary releases.
@@ -157,3 +155,10 @@ export class NotFoundError extends DomainError { readonly code = "NOT_FOUND"; }
 - `README.md` per service with run instructions and env vars table.
 - ADRs for architectural decisions. Auto-generate API docs (OpenAPI/Swagger).
 - Include **operability runbooks**: health checks, dashboards, alerts, SLOs.
+
+## Related Documents
+
+- [Node.js TypeScript Best Practices](./nodejs-typescript-best-practices.md)
+- [Node.js TypeScript Code Review Checklist](./nodejs-typescript-code-review-checklist.md)
+- [REST API Best Practices](../general/rest-api-best-practices.md)
+- [Security checklist](../../security/audit/security-audit-checklist.md)

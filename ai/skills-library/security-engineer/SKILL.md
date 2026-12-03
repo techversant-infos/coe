@@ -1,5 +1,7 @@
 # security-engineer
 
+**Status:** Draft · **Owner:** CoE Team · **Last updated:** 2026-10-29 · **Next review:** 2027-01-29
+
 Source: <https://github.com/msitarzewski/agency-agents/blob/f954ca5378e10590be1895807323c60f8b6c8036/engineering/engineering-security-engineer.md>
 (upstream has since replaced it with `security/security-architect.md`)
 

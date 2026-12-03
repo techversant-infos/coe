@@ -1,6 +1,6 @@
 # 📊 Section 4 — Prompt for 3-Point Estimation
 
-**Status:** Needs review · **Owner:** TBD · **Last updated:** 2026-04-21 · **Next review:** 2026-07-21
+**Status:** Active · **Owner:** CoE Team · **Last updated:** 2026-12-03 · **Next review:** 2027-03-03
 
 > **Module:** Employee Management (Create / Update / Delete / Get Employee)
 > **Purpose:** Calculate development effort accurately using the PERT formula before starting the sprint.
@@ -91,6 +91,7 @@ Add a brief risk summary below the table.
 | Ask for risk notes per feature | Surfaces hidden complexity early |
 | Use PERT, not averages | Weighted formula gives more reliable results |
 | Share TOTAL row with the PM | Gives a single number for sprint planning |
+| Treat the numbers as a first draft | The team that will do the work agrees the final estimate, not the AI |
 
 ---
 

@@ -1,5 +1,7 @@
 # Senior Engineer to Team Lead
 
+**Status:** Draft · **Owner:** CoE Team · **Last updated:** 2026-11-06 · **Next review:** 2027-05-06
+
 > **Who this is for:** Senior engineers who already deliver strong technical work and now need to lead delivery through others.
 > **Transition goal:** Move from individual ownership to team-level technical delivery and people development.
 

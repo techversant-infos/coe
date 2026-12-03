@@ -1,11 +1,11 @@
 # CoE Security Audit Reference
 
-**Status:** **DRAFT — not yet mandatory policy**
+**Status:** Draft · **Owner:** CoE Team · **Last updated:** 2026-12-03 · **Next review:** 2026-12-31
+
 **Version:** 2.0-draft
 **Issued by:** Techversant Center of Excellence (CoE)
 **Supersedes:** v1.0 (May 2026)
 **Audience:** CoE Audit Team, Security Team, Engineering Leads
-**Next Review:** December 2026
 
 > **This is a draft circulated for review.** It becomes mandatory policy only on Security Lead
 > sign-off, at which point the status line above changes and an effective date is set. Audits run
@@ -820,7 +820,7 @@ New in v2.0. Techversant uses AI-assisted development across teams, and increasi
 This section is mandatory for any team using AI coding tools; §14.2 and §14.3 apply to any team shipping an
 AI-backed feature.
 
-CoE references: [Neural Security Guidelines](../ai-security/ai-security-guidelines.md)
+CoE references: [AI Security Guidelines](../ai-security/ai-security-guidelines.md)
 · [AI Era Coding Guidelines](../../standards/general/ai-era-coding-guidelines.md)
 · [AI Team Best Practices](../../ai/guides/ai-team-best-practices.md)
 External: [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/)
@@ -849,7 +849,7 @@ External: [OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10
 - [ ] Output filtering applied for harmful, leaked, or out-of-scope content
 - [ ] Per-user and per-tenant quotas on inference calls (cost and abuse control, §8.3)
 - [ ] Model and provider inventory maintained, including data residency and retention terms
-- [ ] Training or fine-tuning data governed per [Neural Security Guidelines](../ai-security/ai-security-guidelines.md)
+- [ ] Training or fine-tuning data governed per [AI Security Guidelines](../ai-security/ai-security-guidelines.md)
 
 ### 14.3 Agents, tools, and MCP integrations
 
@@ -1120,7 +1120,7 @@ Cache-Control: no-store          (on authenticated responses)
 | [Secure Engineering](../../engineering-academy/00-engineering-foundations/08-secure-engineering.md) | Foundation-level training and review triggers |
 | [AI Era Coding Guidelines](../../standards/general/ai-era-coding-guidelines.md) | Red Zone rules and AI usage disclosure |
 | [AI Team Best Practices](../../ai/guides/ai-team-best-practices.md) | Team-level AI working agreements |
-| [Neural Security Guidelines](../ai-security/ai-security-guidelines.md) | Model, training data, and inference security |
+| [AI Security Guidelines](../ai-security/ai-security-guidelines.md) | Model, training data, and inference security |
 | [REST API Best Practices](../../standards/general/rest-api-best-practices.md) | API contract, envelope, and error standards |
 | [PHP Coding Standards](../../standards/php/php-coding-standards.md) · [PHP Best Practices](../../standards/php/php-best-practices.md) | PHP security patterns |
 | [ColdFusion Style Guide](../../standards/coldfusion/coldfusion-style-guide.md) · [CF Code Review Checklist](../../standards/coldfusion/coldfusion-code-review-checklist.md) | CFML security practices |

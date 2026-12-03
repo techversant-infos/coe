@@ -1,5 +1,7 @@
 # Security
 
+**Status:** Active · **Owner:** CoE Team · **Last updated:** 2026-12-02 · **Next review:** 2027-06-02
+
 > Security checklists and AI security guidelines.
 
 ## Audit

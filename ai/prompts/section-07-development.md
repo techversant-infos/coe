@@ -1,6 +1,6 @@
 # 🚀 Section 7 — Prompt for Starting Development
 
-**Status:** Needs review · **Owner:** TBD · **Last updated:** 2026-10-29 · **Next review:** 2026-10-29
+**Status:** Active · **Owner:** CoE Team · **Last updated:** 2026-12-03 · **Next review:** 2027-03-03
 
 > **Module:** Employee Management (Create / Update / Delete / Get Employee)
 > **Purpose:** Ask all setup and configuration questions before writing a single line of code — preventing mismatched assumptions and expensive rework.
@@ -62,6 +62,7 @@ Your questions must cover (but are not limited to):
   - Logging requirements (what to log and at what level?)
 
 Do NOT write any code until I have answered all your questions.
+Do NOT write authentication or authorisation code. Mark where it goes, and the team will write it by hand.
 
 After I answer, generate in this order:
   1. Project folder structure
@@ -88,9 +89,9 @@ Answer each of these clearly before code generation begins:
 | **Database type & version** | MySQL 8.4, PostgreSQL 17, MongoDB 8.0 |
 | **Authentication** | JWT / OAuth2 / Session / None |
 | **Validation rules** | Email format, name length, salary range, etc. |
-| **API response format** | Standard wrapper `{ status, data, message }` or plain object |
+| **API response format** | The Techversant wrapper `{ success, data, meta }` from the [REST API standard](../../standards/general/rest-api-best-practices.md#5-success--error-responses) |
 | **Error handling** | Custom error codes or standard HTTP status only |
-| **Pagination type** | Page-based `?page=1&size=10` or cursor-based |
+| **Pagination type** | Page-based `?page=1&pageSize=20` or cursor-based |
 | **Delete type** | Soft delete (set `is_active = false`) or hard delete (remove row) |
 | **Unit tests** | Yes / No — coverage percentage if yes |
 | **Logging** | What to log (requests, errors, DB queries) and at what level (INFO, DEBUG, ERROR) |
@@ -172,6 +173,7 @@ Sample Unit Test
 | Define the API response format first | Affects every controller and exception handler |
 | State validation rules per field | Prevents vague or incorrect annotations |
 | Request tests from the start | Retrofitting tests is harder than generating them together |
+| Keep the Red Zone manual | Authentication, authorisation and PII handling are written by hand, with senior review |
 
 ---
 

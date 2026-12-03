@@ -1,5 +1,7 @@
 # ColdFusion Architecture Review Checklist
 
+**Status:** Draft · **Owner:** CoE Team · **Last updated:** 2026-11-05 · **Next review:** 2027-05-05
+
 > Systematic review of existing ColdFusion applications for modernization assessment.
 
 ## Purpose

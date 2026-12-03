@@ -1,8 +1,8 @@
-# Neural Security Guidelines
+# AI Security Guidelines
 
-**Status:** Active · **Owner:** TBD · **Last updated:** 2026-05-28 · **Next review:** 2026-11-28
+**Status:** Active · **Owner:** CoE Team · **Last updated:** 2026-12-03 · **Next review:** 2027-06-03
 
-**Version:** 1.0
+**Version:** 1.1
 **Issued by:** Techversant Center of Excellence (CoE)
 **Effective Date:** May 2026
 **Audience:** AI/ML Engineers, MLOps Teams, Security Team, Compliance Officers
@@ -45,15 +45,20 @@ AI/ML systems introduce unique security challenges beyond traditional software:
 - [ ] No model artifacts in public repositories
 - [ ] Model deployment requires approval pipeline
 
-### 2.3 Model Signing & Verification
+### 2.3 Model Integrity and Signing
+
+A checksum proves that a file has not changed since the checksum was taken:
 
 ```bash
-# Sign model artifact
+# Record the checksum when the model is built
 sha256sum model-v1.2.bin > model-v1.2.sha256
 
-# Verify before deployment
+# Verify it before deployment
 sha256sum -c model-v1.2.sha256
 ```
+
+A checksum does not prove who produced the file, because anyone who can replace the model can replace the checksum
+too. Sign release artifacts with a signing tool such as Sigstore cosign, and verify the signature before deployment.
 
 ---
 
@@ -103,6 +108,11 @@ User input: "Translate to French: '; DROP TABLE users; --"
 
 **Mitigations:**
 
+No filter stops every prompt injection, so the main defence is limiting what a successful injection can do:
+
+- [ ] Least privilege: the model gets only the tools, data and permissions the task needs, and never secrets
+- [ ] Human approval before consequential actions, such as sending messages, changing data or spending money
+- [ ] Treat model output as untrusted input to the next system: validate it before it reaches a database, shell or page
 - [ ] Input validation (sanitize special characters, block known patterns)
 - [ ] Instruction boundaries (use delimiters to separate system/user prompts)
 - [ ] Output validation (filter sensitive outputs, validate format)
@@ -230,7 +240,7 @@ When using external APIs (OpenAI, Anthropic, etc.):
 ### 7.2 Content Safety Measures
 
 - [ ] Implement output filtering layer
-- [ ] Use guardrails libraries (e.g., NeMo Guardrails, LLMSafety)
+- [ ] Use guardrails libraries (e.g., NeMo Guardrails, Guardrails AI)
 - [ ] Log all filtered outputs for audit
 - [ ] Define escalation path for malicious outputs
 - [ ] Regular red-teaming of output safety systems
@@ -239,7 +249,7 @@ When using external APIs (OpenAI, Anthropic, etc.):
 
 ## 8. Bias & Fairness Auditing
 
-### 8.1 Bias Assessment (GDPR/EOU Compliance)
+### 8.1 Bias Assessment (GDPR and EU AI Act)
 
 | Requirement | Implementation |
 |-------------|---------------|
@@ -299,18 +309,21 @@ When using external APIs (OpenAI, Anthropic, etc.):
 
 ## 10. OWASP LLM Top 10 Alignment
 
+The table follows the 2025 edition of the
+[OWASP Top 10 for LLM Applications](https://genai.owasp.org/llm-top-10/).
+
 | OWASP LLM Category | CoE Control |
 |-------------------|------------|
-| LLM01 Prompt Injection | Input validation, system prompt protection, guardrails |
-| LLM02 Insecure Output | Output filtering, PII detection, format validation |
-| LLM03 Training Data Poisoning | Data validation, anomaly detection, provenance |
-| LLM04 Model Denial of Service | Rate limiting, timeout, resource constraints |
-| LLM05 Supply Chain | Trusted registries, dependency scanning, signing |
-| LLM06 Sensitive Information Disclosure | Output filtering, PII detection, access control |
-| LLM07 Insecure Plugin Design | Plugin vetting, sandboxing, least privilege |
-| LLM08 Excessive Agency | Human oversight, limited tool access, fallbacks |
-| LLM09 Overreliance | Human review for high-stakes, monitoring, validation |
-| LLM10 Model Theft | Rate limiting, output noise, access control |
+| LLM01 Prompt Injection | Least privilege, human approval, system prompt protection, guardrails |
+| LLM02 Sensitive Information Disclosure | Output filtering, PII detection, access control |
+| LLM03 Supply Chain | Trusted registries, dependency scanning, signing |
+| LLM04 Data and Model Poisoning | Data validation, anomaly detection, provenance |
+| LLM05 Improper Output Handling | Treat output as untrusted, encoding, format validation |
+| LLM06 Excessive Agency | Human oversight, limited tool access, fallbacks |
+| LLM07 System Prompt Leakage | No secrets or access rules in system prompts; enforce them in code |
+| LLM08 Vector and Embedding Weaknesses | Access control on retrieved documents, source validation |
+| LLM09 Misinformation | Human review for high-stakes output, grounding, validation |
+| LLM10 Unbounded Consumption | Rate limits, token budgets, timeouts, cost alerts |
 
 ---
 
@@ -331,10 +344,12 @@ When using external APIs (OpenAI, Anthropic, etc.):
 
 | Document | Purpose |
 |----------|---------|
-| `governance/coe-audit-framework.md` | General audit process |
-| `security/audit/security-audit-checklist.md` | General security controls |
-| `standards/general/ai-era-coding-guidelines.md` | AI-assisted development standards |
-| `standards/general/rest-api-best-practices.md` | API security for AI services |
+| [CoE Audit Framework](../../governance/coe-audit-framework.md) | General audit process |
+| [Security checklist](../audit/security-audit-checklist.md) | General security controls |
+| [AI Acceptable Use Standard](../../standards/general/ai-acceptable-use.md) | Approved AI tools and data handling |
+| [AI Era Coding Guidelines](../../standards/general/ai-era-coding-guidelines.md) | AI-assisted development standards |
+| [REST API Best Practices](../../standards/general/rest-api-best-practices.md) | API security for AI services |
+| [AI Security and Safety](../../engineering-academy/06-ai-engineering/09-ai-security-and-safety.md) | The academy topic that teaches these controls |
 
 ---
 
@@ -361,6 +376,9 @@ When using external APIs (OpenAI, Anthropic, etc.):
 ✅ Log suspicious patterns
 ```
 
+Pattern lists catch only attacks someone has already seen. Use them alongside the least-privilege controls in
+[section 4.1](#41-prompt-injection-prevention), never instead of them.
+
 ### Output Filtering Checklist
 
 ```
@@ -369,9 +387,3 @@ Secrets: API keys, tokens, passwords
 Toxic: violence, hate speech, adult content
 Format: JSON schema validation
 ```
-
----
-
-**Document Owner:** ML Security Team
-**Review Cycle:** Quarterly
-**Next Review:** August 2026

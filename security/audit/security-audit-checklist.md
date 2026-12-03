@@ -1,10 +1,10 @@
 # CoE Security Checklist
 
-**Status:** **DRAFT — not yet mandatory policy**
+**Status:** Draft · **Owner:** CoE Team · **Last updated:** 2026-12-02 · **Next review:** 2026-12-31
+
 **Version:** 2.0-draft
 **Issued by:** Techversant Center of Excellence (CoE)
 **Audience:** Every engineer, on every pull request
-**Next Review:** December 2026
 
 > **This is a draft circulated for review.** It becomes mandatory policy only on Security Lead
 > sign-off, at which point the status line above changes and an effective date is set. Until then,

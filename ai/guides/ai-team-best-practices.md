@@ -1,9 +1,8 @@
 # AI Usage Standards — Techversant Engineering
 
-**Status:** Needs review · **Owner:** TBD · **Last updated:** 2026-10-28 · **Next review:** 2026-10-28
+**Status:** Active · **Owner:** CoE Team · **Last updated:** 2026-12-03 · **Next review:** 2027-03-03
 
-**Version:** 1.0
-**Owner:** Engineering CoE
+**Version:** 1.2
 **Applies to:** All engineering roles using AI-assisted development
 **Review cycle:** Quarterly
 
@@ -17,7 +16,7 @@
 |-----------|----------|
 | Speed vs. correctness | AI increases speed. It does not increase correctness. Validation is mandatory. |
 | Ownership | The developer who commits AI-generated code owns it. Fully. |
-| Transparency | All AI-assisted PRs must be tagged. No silent AI usage on shared codebases. |
+| Transparency | All AI-assisted commits and PRs must be tagged. No silent AI usage on shared codebases. |
 | Judgment | If you cannot explain what the AI produced — do not commit it. Escalate. |
 | Confidentiality | No client data, credentials, or business logic enters any public AI tool. |
 
@@ -26,6 +25,10 @@
 ## 2. Tool Selection Standards
 
 Use the right tool for the task. Do not duplicate tools for the same job.
+
+This table names tools by job. Which tools may see client or other non-public data is set by the
+[AI Acceptable Use Standard](../../standards/general/ai-acceptable-use.md#2-approved-tools-register). It is still a draft; until it is approved, use only public,
+open-source or synthetic data with any tool unless the CoE lead agrees otherwise.
 
 | Task | Primary Tool | Fallback |
 |------|-------------|---------|
@@ -90,8 +93,8 @@ Every active project must have the following before AI tools are used:
 | File | Location | Purpose |
 |------|----------|---------|
 | CLAUDE.md | Project root | Claude project context — stack, standards, off-limits |
-| .cursorrules | Project root | Cursor coding style and conventions |
-| code-reviewer.md | .claude/agents/ | /review subagent — PR review with team standards |
+| AGENTS.md | Project root | Shared rules read by Cursor, Copilot, Codex and others; CLAUDE.md imports it |
+| code-reviewer.md | .claude/agents/ | Review subagent — PR review with team standards |
 
 ### CLAUDE.md minimum content
 
@@ -105,7 +108,7 @@ Off-limits: [Folders or files AI must not modify]
 Branch: [Current branch naming convention]
 ```
 
-### .cursorrules minimum content
+### AGENTS.md minimum content
 
 ```
 - Language: [e.g., TypeScript strict mode]
@@ -116,7 +119,7 @@ Branch: [Current branch naming convention]
 - Avoid: [e.g., no inline styles, no raw SQL]
 ```
 
-**Standard:** CLAUDE.md and .cursorrules must be in place before the first AI session on any new project. Responsibility: Tech Lead or most senior developer on the project.
+**Standard:** CLAUDE.md and AGENTS.md must be in place before the first AI session on any new project. Responsibility: Tech Lead or most senior developer on the project.
 
 ---
 
@@ -149,7 +152,7 @@ PLAN → VALIDATE → BUILD → AI CHECK → HUMAN REVIEW → TEST → MERGE
 
 Every PR that contains AI-generated or AI-modified code must:
 
-- [ ] Be tagged with `ai-assisted` label
+- [ ] Have AI-assisted commits tagged `[ai-assisted: <tool>]`, and the PR labelled `ai-assisted`
 - [ ] Include which tool(s) were used (in PR description)
 - [ ] Have passed AI pre-review (Claude / Copilot Chat) before human review
 - [ ] Have full human review — no exceptions
@@ -184,7 +187,7 @@ Both gates are mandatory. Gate 2 cannot be skipped because Gate 1 ran.
 | Rewind | Claude went in the wrong direction — cut cleanly, re-prompt with correction |
 | `/clear` | Switching to a different task or codebase — clear stale context |
 | `/compact` | Context filling during a long session — compact before it fills |
-| Subagent `/review` | Running a PR review — triggers code-reviewer.md with team standards |
+| Review subagent | Running a PR review — runs code-reviewer.md with team standards |
 
 **Rule:** Re-prompting is not the same as recalculating. When Claude goes wrong — rewind. Don't try to redirect mid-path.
 
@@ -224,6 +227,9 @@ Escalate to your tech lead if:
 
 ### Data classification — what must NOT enter AI tools
 
+Once approved, section 3 of the [AI Acceptable Use Standard](../../standards/general/ai-acceptable-use.md#3-data-classification-and-permitted-use)
+replaces this table. Where the two differ, follow the stricter.
+
 | Data type | Public AI tools | Internal / Claude API |
 |-----------|----------------|----------------------|
 | Source code (non-sensitive) | Allowed with judgment | Allowed |
@@ -239,11 +245,11 @@ Escalate to your tech lead if:
 
 ### Developers
 
-- Set up CLAUDE.md and .cursorrules before first AI session on any project
+- Set up CLAUDE.md and AGENTS.md before first AI session on any project
 - Plan with Claude before writing any non-trivial code
 - Read every line of AI-generated code before committing
 - Write tests alongside code — not after
-- Tag every AI-assisted PR with `ai-assisted` + tool name
+- Tag every AI-assisted commit `[ai-assisted: <tool>]` and label the PR `ai-assisted`
 - Log AI task types in sprint notes (for team metrics)
 
 ### QA Engineers
@@ -297,15 +303,7 @@ Track these four metrics every sprint. They are the primary indicators that AI i
 | Test coverage delta | Coverage % before vs. after sprint | ↑ |
 | Story points per developer | Velocity from sprint board | Track trend |
 
-**Industry benchmarks (for reference):**
-
-- Test writing: AI reduces authoring time by 40–60%
-- PR descriptions: ~10 minutes saved per PR
-- Boilerplate / scaffolding: 50–70% time reduction
-- Bug investigation: AI-assisted root cause analysis ~30% faster
-- Code review prep: AI pre-review catches ~20–30% of issues before human review
-
-These are industry averages. Track your own numbers. Don't assume these apply automatically.
+Record a baseline for each metric in your first sprint, and compare against your own numbers, not outside ones.
 
 ---
 
@@ -382,3 +380,11 @@ Run these within the first sprint of adopting this standard. These are the minim
 |---------|------|---------|
 | 1.0 | 2026-04-21 | Initial release |
 | 1.1 | 2026-04-21 | Aligned with GPS presentation — delegation labels, tool selection, governance rule consolidation, metrics split (primary/supplementary), first sprint actions added |
+| 1.2 | 2026-12-03 | Pointed tool and data rules to the AI Acceptable Use Standard, replaced `.cursorrules` with AGENTS.md, aligned commit tagging, removed unsourced benchmarks |
+
+## Related Documents
+
+- [AI Era Coding Guidelines](../../standards/general/ai-era-coding-guidelines.md)
+- [AI Acceptable Use Standard](../../standards/general/ai-acceptable-use.md)
+- [Claude Cheat Sheet](./claude-dev-cheatsheet.md)
+- [Application Review Checklist](../../governance/application-review-checklist.md)

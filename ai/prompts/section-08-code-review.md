@@ -1,6 +1,6 @@
 # 🔍 Section 8 — Prompt for Code Review
 
-**Status:** Needs review · **Owner:** TBD · **Last updated:** 2026-04-21 · **Next review:** 2026-07-21
+**Status:** Active · **Owner:** CoE Team · **Last updated:** 2026-12-03 · **Next review:** 2027-03-03
 
 > **Module:** Employee Management (Create / Update / Delete / Get Employee)
 > **Purpose:** Get a structured, thorough code review with severity-rated findings — not vague comments like *"this could be improved"*.
@@ -130,10 +130,13 @@ Fix:
 | Specify the language and framework | Allows framework-specific annotation checks |
 | Ask for severity ratings | Helps you prioritise what to fix first |
 | Request corrected snippets | Gives you ready-to-use fixes, not just descriptions |
-| Ask for a score out of 10 | Gives a trackable quality metric across sprints |
+| Ask for a score out of 10 | A rough signal only: the same code can score differently on another run |
 | End with top 3 priority fixes | Ensures you know exactly what to tackle first |
 
 ---
+
+> ⚠️ Remove secrets, credentials and client data before you paste code. An AI review is Gate 1 only; a person still
+> reviews the pull request.
 
 > 💡 **Pro Tip:** Replace `[PASTE YOUR CODE BELOW THIS LINE]` with your actual code. For best results, paste one layer at a time — for example, paste only the Service layer first, then the Controller separately. This gives more detailed, focused feedback per layer.
 
